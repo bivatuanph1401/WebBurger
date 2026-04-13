@@ -1,0 +1,124 @@
+﻿@model IEnumerable<hamburger.Models.Burger>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<div class="container py-5 mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-warning"><i class="fa-solid fa-burger me-2"></i>DANH SÁCH THỰC ĐƠN</h2>
+        <button class="btn btn-warning fw-bold px-4 rounded-pill" data-bs-toggle="modal" data-bs-target="#burgerModal">
+            <i class="fa-solid fa-plus me-1"></i> Thêm món mới
+        </button>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4" id="burger-item-@item.Id">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100">
+                    <div class="position-relative">
+                        <img src="@item.ImageUrl" class="card-img-top" style="height: 200px; object-fit: cover;">
+                        <span class="position-absolute top-0 end-0 m-3 badge bg-dark opacity-75">ID: #@item.Id</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-1">@item.Name</h5>
+                        @* Hiển thị tên danh mục nếu có *@
+                        <div class="badge bg-light text-dark mb-2 border">@item.Category?.Name</div>
+                        <p class="text-danger fw-bold fs-5 mb-2">@item.Price.ToString("N0") đ</p>
+                        <p class="small text-secondary text-truncate">@item.Description</p>
+                        
+                        <div class="d-flex gap-2 mt-3">
+                            @* Truyền thêm CategoryId vào hàm edit *@
+                            <button class="btn btn-outline-dark btn-sm flex-grow-1" onclick="editBurger(@item.Id, '@item.Name', @item.Price, '@item.ImageUrl', '@item.Description', @item.CategoryId)">
+                                <i class="fa-solid fa-pen-to-square me-1"></i> Sửa
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm" onclick="deleteBurger(@item.Id)">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="burgerModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+            <form asp-action="SaveBurger" method="post">
+                <div class="modal-header border-0">
+                    <h5 class="fw-bold">Thông tin món ăn</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" name="Id" id="burgerId" value="0">
+                    
+                    <div class="mb-3">
+                        <label class="small fw-bold">Tên món</label>
+                        <input type="text" name="Name" id="burgerName" class="form-control rounded-3" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="small fw-bold">Giá bán (đ)</label>
+                            <input type="number" name="Price" id="burgerPrice" class="form-control rounded-3" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="small fw-bold">Chọn mục (Loại)</label>
+                            <select name="CategoryId" id="burgerCategoryId" class="form-select rounded-3" required>
+                                <option value="">-- Chọn loại --</option>
+                                @if (ViewBag.Categories != null)
+                                {
+                                    foreach (var cat in ViewBag.Categories)
+                                    {
+                                        <option value="@cat.Id">@cat.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="small fw-bold">Link hình ảnh (URL)</label>
+                        <input type="text" name="ImageUrl" id="burgerImageUrl" class="form-control rounded-3" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="small fw-bold">Mô tả món ăn</label>
+                        <textarea name="Description" id="burgerDesc" class="form-control rounded-3" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-warning rounded-pill px-4 fw-bold">Lưu lại</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function editBurger(id, name, price, img, desc, catId) {
+            $('#burgerId').val(id);
+            $('#burgerName').val(name);
+            $('#burgerPrice').val(price);
+            $('#burgerImageUrl').val(img);
+            $('#burgerDesc').val(desc);
+            $('#burgerCategoryId').val(catId); // Tự động chọn đúng danh mục
+            $('#burgerModal').modal('show');
+        }
+
+        function deleteBurger(id) {
+            if(confirm("Fen có chắc muốn xóa món này không?")) {
+                $.post('/Admin/DeleteBurger', { id: id }, function(res) {
+                    if(res.success) {
+                        $('#burger-item-' + id).fadeOut();
+                    }
+                });
+            }
+        }
+    </script>
+}

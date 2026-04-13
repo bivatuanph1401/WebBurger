@@ -1,0 +1,65 @@
+﻿@model hamburger.Models.User
+@{
+    ViewData["Title"] = "Hồ sơ của tôi";
+}
+
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-lg p-4" style="border-radius: 20px;">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-user-gear fs-3 text-dark"></i>
+                    </div>
+                    <div class="ms-3">
+                        <h4 class="fw-bold mb-0">HỒ SƠ CỦA TÔI</h4>
+                        <p class="text-muted small mb-0">Quản lý thông tin cá nhân của bạn</p>
+                    </div>
+                </div>
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fa-solid fa-circle-check me-2"></i> @TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                <form asp-action="UpdateProfile" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="small fw-bold mb-1 text-muted">HỌ VÀ TÊN</label>
+                            <input asp-for="FullName" class="form-control input-custom" required>
+                            </div>
+                        
+                            <div class="col-md-6">
+                                <label class="small fw-bold mb-1 text-muted">EMAIL (KHÔNG THỂ THAY ĐỔI)</label>
+                                <input asp-for="Email" class="form-control input-custom bg-light" readonly>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="small fw-bold mb-1 text-muted">SỐ ĐIỆN THOẠI</label>
+                                    <input asp-for="Phone" class="form-control input-custom" required>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label class="small fw-bold mb-1 text-muted">ĐỊA CHỈ GIAO HÀNG MẶC ĐỊNH</label>
+                                        <textarea asp-for="Address" class="form-control input-custom" rows="3"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-2 mt-4">
+                                    <button type="submit" class="btn btn-warning fw-bold px-4 py-2 shadow-sm" style="border-radius: 12px;">
+                                        LƯU THAY ĐỔI
+                                    </button>
+                                    <a asp-controller="Home" asp-action="Index" class="btn btn-light fw-bold px-4 py-2" style="border-radius: 12px;">
+                                        QUAY LẠI
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>

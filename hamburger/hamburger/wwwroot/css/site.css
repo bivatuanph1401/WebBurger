@@ -1,0 +1,51 @@
+/* 1. Cấu hình chung cho toàn bộ trang web */
+html {
+    position: relative;
+    min-height: 100%;
+    font-size: 16px;
+}
+
+body {
+    /* MÀU XÁM KHÓI ÉP BUỘC */
+    background-color: #f4f4f4 !important;
+    margin-bottom: 60px;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #333;
+}
+
+/* 2. Cấu hình cho các Card món ăn nổi bật trên nền xám */
+.burger-card {
+    background-color: #ffffff !important; /* Card phải trắng tinh mới đẹp */
+    border: none !important;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* 3. Các hiệu ứng cho Button và Link */
+.btn:focus, .btn:active:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.3);
+}
+
+/* 4. Khoảng cách cho các Section món ăn */
+section {
+    padding: 30px 0;
+    margin-bottom: 20px;
+}
+
+/* 5. Tùy chỉnh thanh cuộn cho chuyên nghiệp */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #ffc107;
+    }

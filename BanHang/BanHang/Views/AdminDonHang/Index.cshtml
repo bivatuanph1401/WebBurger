@@ -1,0 +1,58 @@
+﻿@model IEnumerable<BanHang.Models.Order>
+
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-cart-check-fill me-2"></i>DANH SÁCH ĐƠN HÀNG</h4>
+            <span class="badge bg-primary">Tổng cộng: @Model.Count() đơn</span>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr class="text-center">
+                        <th>Mã ĐH</th>
+                        <th>Ngày đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái hiện tại</th>
+                        <th>Cập nhật trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center fw-bold">#@item.Id</td>
+                            <td class="text-center">@item.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="text-center text-danger fw-bold">@item.TotalAmount.ToString("N0") đ</td>
+                            <td class="text-center">
+                                @{
+                                    var badgeClass = item.Status == "Đang chờ xử lý" ? "bg-warning text-dark" :
+                                                     item.Status == "Đã xác nhận" ? "bg-info" :
+                                                     item.Status == "Đã giao" ? "bg-success" : "bg-danger";
+                                }
+                                <span class="badge @badgeClass">@item.Status</span>
+                            </td>
+                            <td class="text-center">
+                                @* Form để gửi trạng thái mới về AdminDonHangController *@
+                                <form asp-controller="AdminDonHang" asp-action="UpdateStatus" method="post" class="d-flex gap-2 justify-content-center">
+                                    <input type="hidden" name="id" value="@item.Id" />
+                                    <select name="status" class="form-select form-select-sm w-auto">
+                                        <option value="Đang chờ xử lý">Chờ xử lý</option>
+                                        <option value="Đã xác nhận">Xác nhận đơn</option>
+                                        <option value="Đã giao">Đã giao hàng</option>
+                                        <option value="Hủy đơn">Hủy đơn</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

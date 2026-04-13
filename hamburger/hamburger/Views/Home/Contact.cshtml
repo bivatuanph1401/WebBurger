@@ -1,0 +1,69 @@
+﻿@{
+    ViewData["Title"] = "Liên hệ với chúng tôi";
+}
+
+<div class="container py-5 mt-4">
+    <div class="row g-5">
+        <div class="col-md-5" data-aos="fade-right">
+            <h2 class="fw-bold mb-4">LIÊN HỆ</h2>
+            <p class="text-secondary mb-5">Bạn có thắc mắc hay đóng góp ý kiến? Hãy để lại lời nhắn, chúng tôi sẽ phản hồi sớm nhất.</p>
+            
+            <div class="d-flex mb-4">
+                <div class="bg-warning rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0">Địa chỉ</h6>
+                    <small class="text-muted">475A Điện Biên Phủ, Phường 25, Thạnh Mỹ Tây, TP.Hồ Chí Minh</small>
+                </div>
+            </div>
+
+            <div class="d-flex mb-4">
+                <div class="bg-warning rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0">Hotline</h6>
+                    <small class="text-muted">1900 4994 (8:00 - 22:00)</small>
+                </div>
+            </div>
+
+            @* SỬA LỖI IFRAME TẠI ĐÂY *@
+            <div class="rounded-4 overflow-hidden shadow-sm mt-4" style="height: 300px;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.125544987778!2d106.7119282757528!3d10.80169538934862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317528a459cb43ab%3A0x6c3d29d370b52a7e!2zSFVURUNIIC0gxJDhuqFpIGjhu41jIEPDtG5nIG5naOG7hyBUUC5IQ00gKFNhaSBHb24gQ2FtcHVzKQ!5e0!3m2!1svi!2s!4v1711234567890!5m2!1svi!2s"
+                        width="100%"
+                        height="100%"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="col-md-7" data-aos="fade-left">
+            <div class="bg-white p-4 p-lg-5 shadow-lg rounded-4 border-0">
+                <h4 class="fw-bold mb-4">Gửi tin nhắn cho chúng tôi</h4>
+                <form>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control p-3 bg-light border-0" placeholder="Họ và tên" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control p-3 bg-light border-0" placeholder="Email" required>
+                        </div>
+                        <div class="col-12">
+                            <input type="text" class="form-control p-3 bg-light border-0" placeholder="Tiêu đề">
+                        </div>
+                        <div class="col-12">
+                            <textarea class="form-control p-3 bg-light border-0" rows="5" placeholder="Nội dung tin nhắn..."></textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="button" class="btn btn-warning w-100 fw-bold py-3 shadow" style="border-radius: 12px;">GỬI YÊU CẦU</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,130 @@
+﻿@{
+    ViewData["Title"] = "Ưu đãi đặc biệt - Burger Kingdom";
+}
+
+<style>
+    /* Hiệu ứng thẻ Voucher */
+    .voucher-card {
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        display: flex;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        transition: transform 0.3s;
+        border: none;
+        margin-bottom: 20px;
+    }
+    .voucher-card:hover {
+        transform: translateY(-5px);
+    }
+    .voucher-left {
+        width: 120px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        border-right: 2px dashed #eee;
+    }
+    /* Tạo lỗ răng cưa cho voucher */
+    .voucher-left::before, .voucher-left::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #f4f4f4; /* Trùng với màu nền body */
+        border-radius: 50%;
+        right: -10px;
+    }
+    .voucher-left::before { top: -10px; }
+    .voucher-left::after { bottom: -10px; }
+
+    .code-box {
+        background: #f8f9fa;
+        border: 1px dashed #ced4da;
+        padding: 8px 15px;
+        border-radius: 8px;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: bold;
+        color: #333;
+    }
+</style>
+
+<div class="container py-5 mt-5">
+    <div class="text-center mb-5" data-aos="fade-up">
+        <h2 class="fw-bold text-warning"><i class="fa-solid fa-ticket-simple me-2"></i>KHO VOUCHER</h2>
+        <p class="text-secondary">Săn mã giảm giá cực hời, ăn ngon không lo về giá!</p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-lg-2 g-4">
+        <div class="col" data-aos="fade-right">
+            <div class="voucher-card">
+                <div class="voucher-left bg-warning text-dark text-center">
+                    <span class="fs-3 fw-bold">20%</span>
+                    <small class="fw-bold">GIẢM</small>
+                </div>
+                <div class="voucher-right p-4 flex-grow-1">
+                    <h5 class="fw-bold">TIỆC MỚI LÀM QUEN</h5>
+                    <p class="small text-muted mb-3">Giảm 20% cho khách hàng lần đầu đặt tại Burger Kingdom.</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="code-box">NEWKING20</div>
+                        <button class="btn btn-dark btn-sm px-3 rounded-pill fw-bold" onclick="copyVoucher('NEWKING20', this)">COPY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col" data-aos="fade-left">
+            <div class="voucher-card">
+                <div class="voucher-left bg-danger text-white text-center">
+                    <span class="fs-3 fw-bold">50K</span>
+                    <small class="fw-bold">OFF</small>
+                </div>
+                <div class="voucher-right p-4 flex-grow-1">
+                    <h5 class="fw-bold">SIÊU CẤP COMBO</h5>
+                    <p class="small text-muted mb-3">Giảm ngay 50.000đ khi đặt 2 Combo Burger bất kỳ.</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="code-box">COMBO50K</div>
+                        <button class="btn btn-dark btn-sm px-3 rounded-pill fw-bold" onclick="copyVoucher('COMBO50K', this)">COPY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col" data-aos="fade-right">
+            <div class="voucher-card">
+                <div class="voucher-left bg-primary text-white text-center">
+                    <span class="fs-3 fw-bold"><i class="fa-solid fa-truck-fast"></i></span>
+                    <small class="fw-bold">FREE</small>
+                </div>
+                <div class="voucher-right p-4 flex-grow-1">
+                    <h5 class="fw-bold">GIAO HÀNG 0 ĐỒNG</h5>
+                    <p class="small text-muted mb-3">Miễn phí vận chuyển cho hóa đơn từ 200.000đ nội thành.</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="code-box">FREESHIP</div>
+                        <button class="btn btn-dark btn-sm px-3 rounded-pill fw-bold" onclick="copyVoucher('FREESHIP', this)">COPY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function copyVoucher(code, btn) {
+            // Copy vào clipboard
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "COPIED!";
+                btn.classList.replace('btn-dark', 'btn-success');
+
+                // Trả về trạng thái cũ sau 2 giây
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.replace('btn-success', 'btn-dark');
+                }, 2000);
+            });
+        }
+    </script>
+}

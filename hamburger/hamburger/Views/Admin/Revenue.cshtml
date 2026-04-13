@@ -1,0 +1,76 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Thống kê doanh thu";
+}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container py-5 mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-danger"><i class="fa-solid fa-chart-pie me-2"></i>BÁO CÁO DOANH THU</h2>
+        
+        <form method="get" class="d-flex gap-2">
+            <input type="number" name="d" class="form-control form-control-sm" placeholder="Ngày" value="@ViewBag.SelectedDay" style="width: 80px;">
+            <select name="m" class="form-select form-select-sm" style="width: 120px;">
+                @for (int i = 1; i <= 12; i++)
+                {
+                    <option value="@i" selected="@(i == ViewBag.SelectedMonth)">Tháng @i</option>
+                }
+            </select>
+            <input type="number" name="y" class="form-control form-control-sm" value="@ViewBag.SelectedYear" style="width: 100px;">
+            <button type="submit" class="btn btn-dark btn-sm px-3">Lọc</button>
+        </form>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 bg-primary text-white text-center" style="border-radius: 20px;">
+                <h6 class="opacity-75 text-uppercase small fw-bold">Tiền mặt(COD)</h6>
+                <h2 class="fw-bold">@ViewBag.CodTotal.ToString("N0") đ</h2>
+                <i class="fa-solid fa-money-bill-wave position-absolute top-0 end-0 m-3 opacity-25 fs-1"></i>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 bg-info text-white text-center" style="border-radius: 20px;">
+                <h6 class="opacity-75 text-uppercase small fw-bold">Chuyển khoản (Banking)</h6>
+                <h2 class="fw-bold">@ViewBag.BankTotal.ToString("N0") đ</h2>
+                <i class="fa-solid fa-building-columns position-absolute top-0 end-0 m-3 opacity-25 fs-1"></i>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm p-4 bg-danger text-white text-center" style="border-radius: 20px; background: linear-gradient(45deg, #dc3545, #ff4d5a) !important;">
+                <h6 class="opacity-75 text-uppercase small fw-bold">TỔNG DOANH THU</h6>
+                <h2 class="fw-bold">@ViewBag.GrandTotal.ToString("N0") đ</h2>
+                <i class="fa-solid fa-crown position-absolute top-0 end-0 m-3 opacity-25 fs-1"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm p-4" style="border-radius: 25px;">
+        <h5 class="fw-bold mb-4">Biểu đồ doanh thu năm @ViewBag.SelectedYear</h5>
+        <canvas id="revenueYearChart" style="max-height: 350px;"></canvas>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('revenueYearChart').getContext('2d');
+    new Chart(ctx, {
+    type: 'bar',
+    data: {
+    labels: ['Th1', 'Th2', 'Th3', 'Th4', 'Th5', 'Th6', 'Th7', 'Th8', 'Th9', 'Th10', 'Th11', 'Th12'],
+    datasets: [{
+    label: 'Doanh thu hàng tháng',
+    data: @Html.Raw(ViewBag.ChartData),
+    backgroundColor: 'rgba(220, 53, 69, 0.7)',
+    borderRadius: 10,
+    hoverBackgroundColor: '#dc3545'
+    }]
+    },
+    options: {
+    scales: {
+    y: { beginAtZero: true, grid: { display: false } },
+    x: { grid: { display: false } }
+    },
+    plugins: { legend: { display: false } }
+    }
+    });
+</script>

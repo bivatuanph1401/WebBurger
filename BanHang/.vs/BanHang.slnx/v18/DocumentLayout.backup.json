@@ -1,0 +1,457 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Anhtuan\\New folder\\BanHang\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Controllers\\ProductApiController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:BanHang\\Controllers\\ProductApiController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\views\\admindonhang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\views\\admindonhang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\controllers\\admindonhangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\controllers\\admindonhangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\controllers\\mathangscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\controllers\\mathangscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\migrations\\20260331190016_createidentityschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\migrations\\20260331190016_createidentityschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\controllers\\giohangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\controllers\\giohangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\views\\mathangs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\views\\mathangs\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\views\\giohang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\views\\giohang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\models\\orderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\models\\orderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\migrations\\20260331191012_addordertables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\migrations\\20260331191012_addordertables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\migrations\\20260331185307_addidentitytables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\migrations\\20260331185307_addidentitytables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\scaffoldingreadme.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\scaffoldingreadme.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\migrations\\20260331180629_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\migrations\\20260331180629_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\helpers\\sessionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\helpers\\sessionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\views\\mathangs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\views\\mathangs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\models\\mathang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\models\\mathang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\models\\danhmuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\models\\danhmuc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|c:\\anhtuan\\new folder\\banhang\\banhang\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2E43E16F-703E-1709-752F-1CFDFD7D0E12}|BanHang\\BanHang.csproj|solutionrelative:banhang\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProductApiController.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Controllers\\ProductApiController.cs",
+              "RelativeDocumentMoniker": "BanHang\\Controllers\\ProductApiController.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Controllers\\ProductApiController.cs",
+              "RelativeToolTip": "BanHang\\Controllers\\ProductApiController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T03:28:39.798Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\AdminDonHang\\Index.cshtml",
+              "RelativeDocumentMoniker": "BanHang\\Views\\AdminDonHang\\Index.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\AdminDonHang\\Index.cshtml",
+              "RelativeToolTip": "BanHang\\Views\\AdminDonHang\\Index.cshtml",
+              "ViewState": "AgIAACMAAAAAAAAAAAAwwDkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-02T03:08:47.619Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "BanHang\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "BanHang\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-02T03:07:21.801Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "BanHang\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "BanHang\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAqwF8AAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-02T03:04:32.328Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AdminDonHangController.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Controllers\\AdminDonHangController.cs",
+              "RelativeDocumentMoniker": "BanHang\\Controllers\\AdminDonHangController.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Controllers\\AdminDonHangController.cs",
+              "RelativeToolTip": "BanHang\\Controllers\\AdminDonHangController.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAApwBQAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-02T03:02:06.492Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\MatHangs\\Create.cshtml",
+              "RelativeDocumentMoniker": "BanHang\\Views\\MatHangs\\Create.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\MatHangs\\Create.cshtml",
+              "RelativeToolTip": "BanHang\\Views\\MatHangs\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-31T18:22:41.734Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Program.cs",
+              "RelativeDocumentMoniker": "BanHang\\Program.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Program.cs",
+              "RelativeToolTip": "BanHang\\Program.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAwwEMAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T18:01:22.243Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\GioHang\\Index.cshtml",
+              "RelativeDocumentMoniker": "BanHang\\Views\\GioHang\\Index.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\GioHang\\Index.cshtml",
+              "RelativeToolTip": "BanHang\\Views\\GioHang\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-31T18:39:25.563Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Order.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Models\\Order.cs",
+              "RelativeDocumentMoniker": "BanHang\\Models\\Order.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Models\\Order.cs",
+              "RelativeToolTip": "BanHang\\Models\\Order.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAwwBgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T19:08:39.45Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "GioHangController.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Controllers\\GioHangController.cs",
+              "RelativeDocumentMoniker": "BanHang\\Controllers\\GioHangController.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Controllers\\GioHangController.cs",
+              "RelativeToolTip": "BanHang\\Controllers\\GioHangController.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAiwFsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T18:31:05.754Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "BanHang\\Views\\_ViewImports.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "BanHang\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-31T19:12:16.241Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MatHangsController.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Controllers\\MatHangsController.cs",
+              "RelativeDocumentMoniker": "BanHang\\Controllers\\MatHangsController.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Controllers\\MatHangsController.cs",
+              "RelativeToolTip": "BanHang\\Controllers\\MatHangsController.cs",
+              "ViewState": "AgIAAIwAAAAAAAAAAAAUwJYAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T18:09:06.088Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "20260331190016_CreateIdentitySchema.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Migrations\\20260331190016_CreateIdentitySchema.cs",
+              "RelativeDocumentMoniker": "BanHang\\Migrations\\20260331190016_CreateIdentitySchema.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Migrations\\20260331190016_CreateIdentitySchema.cs",
+              "RelativeToolTip": "BanHang\\Migrations\\20260331190016_CreateIdentitySchema.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T19:00:16.281Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "OrderDetail.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Models\\OrderDetail.cs",
+              "RelativeDocumentMoniker": "BanHang\\Models\\OrderDetail.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Models\\OrderDetail.cs",
+              "RelativeToolTip": "BanHang\\Models\\OrderDetail.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T19:08:54.344Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "20260331191012_AddOrderTables.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Migrations\\20260331191012_AddOrderTables.cs",
+              "RelativeDocumentMoniker": "BanHang\\Migrations\\20260331191012_AddOrderTables.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Migrations\\20260331191012_AddOrderTables.cs",
+              "RelativeToolTip": "BanHang\\Migrations\\20260331191012_AddOrderTables.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T19:10:12.354Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "CartItem.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Models\\CartItem.cs",
+              "RelativeDocumentMoniker": "BanHang\\Models\\CartItem.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Models\\CartItem.cs",
+              "RelativeToolTip": "BanHang\\Models\\CartItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T18:30:37.543Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "BanHang\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "BanHang\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T18:01:11.926Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "20260331185307_AddIdentityTables.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Migrations\\20260331185307_AddIdentityTables.cs",
+              "RelativeDocumentMoniker": "BanHang\\Migrations\\20260331185307_AddIdentityTables.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Migrations\\20260331185307_AddIdentityTables.cs",
+              "RelativeToolTip": "BanHang\\Migrations\\20260331185307_AddIdentityTables.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T18:53:07.802Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "ScaffoldingReadMe.txt",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\ScaffoldingReadMe.txt",
+              "RelativeDocumentMoniker": "BanHang\\ScaffoldingReadMe.txt",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\ScaffoldingReadMe.txt",
+              "RelativeToolTip": "BanHang\\ScaffoldingReadMe.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-03-31T18:51:21.153Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "20260331180629_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Migrations\\20260331180629_InitialCreate.cs",
+              "RelativeDocumentMoniker": "BanHang\\Migrations\\20260331180629_InitialCreate.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Migrations\\20260331180629_InitialCreate.cs",
+              "RelativeToolTip": "BanHang\\Migrations\\20260331180629_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T18:06:29.674Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "SessionExtensions.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Helpers\\SessionExtensions.cs",
+              "RelativeDocumentMoniker": "BanHang\\Helpers\\SessionExtensions.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Helpers\\SessionExtensions.cs",
+              "RelativeToolTip": "BanHang\\Helpers\\SessionExtensions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T18:32:27.512Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\MatHangs\\Index.cshtml",
+              "RelativeDocumentMoniker": "BanHang\\Views\\MatHangs\\Index.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Views\\MatHangs\\Index.cshtml",
+              "RelativeToolTip": "BanHang\\Views\\MatHangs\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-31T18:33:39.009Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "MatHang.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Models\\MatHang.cs",
+              "RelativeDocumentMoniker": "BanHang\\Models\\MatHang.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Models\\MatHang.cs",
+              "RelativeToolTip": "BanHang\\Models\\MatHang.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T18:00:12.63Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "DanhMuc.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Models\\DanhMuc.cs",
+              "RelativeDocumentMoniker": "BanHang\\Models\\DanhMuc.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\Models\\DanhMuc.cs",
+              "RelativeToolTip": "BanHang\\Models\\DanhMuc.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T17:59:43.585Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\appsettings.json",
+              "RelativeDocumentMoniker": "BanHang\\appsettings.json",
+              "ToolTip": "C:\\Anhtuan\\New folder\\BanHang\\BanHang\\appsettings.json",
+              "RelativeToolTip": "BanHang\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-31T17:59:10.839Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

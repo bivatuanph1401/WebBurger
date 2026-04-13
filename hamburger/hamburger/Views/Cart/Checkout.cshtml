@@ -1,0 +1,156 @@
+﻿@model List<hamburger.Models.CartItem>
+@{
+    ViewData["Title"] = "Thanh toán - Burger Kingdom";
+    decimal subtotal = Model.Sum(x => x.Price * x.Quantity);
+}
+
+<div class="container py-5 mt-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 20px;">
+                <h4 class="fw-bold mb-4"><i class="fa-solid fa-truck-ramp-box me-2 text-warning"></i>THÔNG TIN GIAO HÀNG</h4>
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <label class="small fw-bold text-secondary">HỌ VÀ TÊN</label>
+                        <input type="text" id="customerName" class="form-control p-3 bg-light border-0" value="@Context.Session.GetString("UserName")" readonly>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small fw-bold text-secondary">SỐ ĐIỆN THOẠI</label>
+                        <input type="text" id="orderPhone" class="form-control p-3 bg-light border-0" placeholder="090..." required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="small fw-bold text-secondary">EMAIL</label>
+                        <input type="email" class="form-control p-3 bg-light border-0" value="@Context.Session.GetString("UserEmail")" readonly>
+                    </div>
+                    <div class="col-12">
+                        <label class="small fw-bold text-secondary">ĐỊA CHỈ CHI TIẾT</label>
+                        <textarea id="orderAddress" class="form-control p-3 bg-light border-0" rows="3" placeholder="Số nhà, tên đường, phường/xã..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4" style="border-radius: 20px;">
+                <h4 class="fw-bold mb-4"><i class="fa-solid fa-credit-card me-2 text-warning"></i>HÌNH THỨC THANH TOÁN</h4>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <input type="radio" name="paymentMethod" value="COD" id="payCOD" class="btn-check" checked>
+                        <label class="btn btn-outline-warning w-100 p-3 fw-bold" for="payCOD">
+                            <i class="fa-solid fa-money-bill-1 me-2"></i> TIỀN MẶT (COD)
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="radio" name="paymentMethod" value="Banking" id="payBank" class="btn-check">
+                        <label class="btn btn-outline-primary w-100 p-3 fw-bold" for="payBank">
+                            <i class="fa-solid fa-building-columns me-2"></i> CHUYỂN KHOẢN
+                        </label>
+                    </div>
+                </div>
+                <div id="bankInfo" class="mt-3 p-3 bg-light rounded-3 d-none">
+                    <p class="small text-muted mb-0"><i class="fa-solid fa-circle-info me-1"></i> Quét mã QR hoặc chuyển khoản sau khi nhấn xác nhận đơn hàng.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-lg p-4 bg-dark text-white" style="border-radius: 20px;">
+                <h4 class="fw-bold mb-4 text-warning">TÓM TẮT ĐƠN HÀNG</h4>
+                
+                <div class="order-items mb-4" style="max-height: 200px; overflow-y: auto;">
+                    @foreach (var item in Model)
+                    {
+                        <div class="d-flex justify-content-between mb-2 small">
+                            <span>@item.Quantity x @item.Name</span>
+                            <span>@((item.Price * item.Quantity).ToString("N0")) đ</span>
+                        </div>
+                    }
+                </div>
+
+                <hr class="border-secondary">
+
+                <div class="mb-4">
+                    <label class="small fw-bold text-warning mb-2">MÃ GIẢM GIÁ</label>
+                    <div class="input-group">
+                        <input type="text" id="voucherCode" class="form-control border-0" placeholder="Dán mã vào đây...">
+                        <button class="btn btn-warning fw-bold" type="button" onclick="checkVoucher()">ÁP DỤNG</button>
+                    </div>
+                    <div id="voucherMessage" class="small mt-2"></div>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2 text-secondary">
+                    <span>Tạm tính:</span>
+                    <span>@subtotal.ToString("N0") đ</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-secondary">Giảm giá:</span>
+                    <span id="discountAmount" class="text-success fw-bold">0 đ</span>
+                </div>
+                
+                <hr class="border-secondary">
+                
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="fs-5 fw-bold">TỔNG CỘNG:</span>
+                    <span id="finalTotal" class="fs-5 fw-bold text-warning">@subtotal.ToString("N0") đ</span>
+                </div>
+
+                <button class="btn btn-warning w-100 py-3 fw-bold shadow mt-2" style="border-radius: 15px;" onclick="confirmOrder()">
+                    XÁC NHẬN ĐẶT HÀNG
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Hiệu ứng hiện thông báo khi chọn Banking
+        $('input[name="paymentMethod"]').change(function() {
+            if ($(this).val() === 'Banking') {
+                $('#bankInfo').removeClass('d-none');
+            } else {
+                $('#bankInfo').addClass('d-none');
+            }
+        });
+
+        function checkVoucher() {
+            var code = $('#voucherCode').val();
+            $.post('/Cart/ApplyVoucher', { code: code }, function (res) {
+                if (res.success) {
+                    $('#voucherMessage').html('<span class="text-success fw-bold">' + res.message + '</span>');
+                    $('#discountAmount').text('- ' + res.discount + ' đ');
+                    $('#finalTotal').text(res.finalTotal + ' đ');
+                } else {
+                    $('#voucherMessage').html('<span class="text-danger">' + res.message + '</span>');
+                }
+            });
+        }
+
+        function confirmOrder() {
+            var address = $('#orderAddress').val();
+            var phone = $('#orderPhone').val();
+            var paymentMethod = $('input[name="paymentMethod"]:checked').val(); // Lấy giá trị COD hoặc Banking
+    
+            var finalTotalStr = $('#finalTotal').text().replace(/[^0-9]/g, '');
+            var finalTotal = parseFloat(finalTotalStr);
+
+            if (!address || !phone) {
+                alert("Vui lòng nhập đầy đủ Số điện thoại và Địa chỉ giao hàng!");
+                return;
+            }
+
+            // Gửi toàn bộ dữ liệu (bao gồm cả PaymentMethod) về CartController
+            $.post('/Cart/ProcessCheckout', {
+                address: address,
+                phone: phone,
+                finalTotal: finalTotal,
+                paymentMethod: paymentMethod
+            }, function (res) {
+                if (res.success) {
+                    alert("Cảm ơn bạn! Đơn hàng (" + paymentMethod + ") đã được ghi nhận thành công.");
+                    window.location.href = '/Order/MyOrders';
+                } else {
+                    alert("Lỗi: " + res.message);
+                }
+            });
+        }
+    </script>
+}

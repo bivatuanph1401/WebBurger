@@ -1,0 +1,84 @@
+﻿@model IEnumerable<hamburger.Models.Order>
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Quản lý đơn hàng";
+}
+
+<div class="container py-5 mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary"><i class="fa-solid fa-file-invoice-dollar me-2"></i>QUẢN LÝ ĐƠN HÀNG</h2>
+        <span class="badge bg-dark px-3 py-2">Tổng cộng: @Model.Count() đơn</span>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light">
+                <tr class="text-uppercase small fw-bold">
+                    <th class="ps-4">Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Loại đơn</th> @* Phân biệt Tại bàn / Giao hàng *@
+                    <th>Thanh toán</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th class="text-end pe-4">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="ps-4 fw-bold">#ORD-@item.Id</td>
+                        <td>
+                            <div class="fw-bold">@item.CustomerName</div>
+                            <div class="small text-secondary">@item.Phone</div>
+                        </td>
+                        <td>
+                            @if (item.TableNumber > 0)
+                            {
+                                <span class="badge bg-info text-dark"><i class="fa-solid fa-chair me-1"></i> Bàn @item.TableNumber</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary"><i class="fa-solid fa-truck me-1"></i> Giao hàng</span>
+                            }
+                        </td>
+                        <td>
+                            <span class="badge @(item.PaymentMethod == "Banking" ? "bg-primary" : "bg-warning text-dark")">
+                                @item.PaymentMethod
+                            </span>
+                        </td>
+                        <td class="fw-bold text-danger">@item.TotalAmount.ToString("N0") đ</td>
+                        <td>
+                            <select class="form-select form-select-sm status-select" data-id="@item.Id" style="width: 130px;">
+                                <option value="0" selected="@(item.Status == 0)">Chờ duyệt</option>
+                                <option value="1" selected="@(item.Status == 1)">Đang làm</option>
+                                <option value="2" selected="@(item.Status == 2)">Hoàn tất</option>
+                                <option value="3" selected="@(item.Status == 3)">Đã hủy</option>
+                            </select>
+                        </td>
+                        <td class="text-end pe-4">
+                            <button class="btn btn-outline-dark btn-sm border-0" title="Xem chi tiết"><i class="fa-solid fa-eye"></i></button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Xử lý cập nhật trạng thái nhanh bằng Ajax
+        $('.status-select').change(function() {
+            var id = $(this).data('id');
+            var status = $(this).val();
+            
+            $.post('/Admin/UpdateStatus', { id: id, status: status }, function(res) {
+                if(res.success) {
+                    // Hiệu ứng thông báo nhỏ nếu muốn
+                    alert("Đã cập nhật trạng thái đơn hàng #" + id);
+                }
+            });
+        });
+    </script>
+}

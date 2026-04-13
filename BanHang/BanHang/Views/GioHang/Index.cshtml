@@ -1,0 +1,42 @@
+﻿@model IEnumerable<BanHang.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn";
+}
+
+<div class="container mt-4">
+    <h2>Giỏ hàng của bạn</h2>
+    <hr />
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Tên mặt hàng</th>
+                <th>Giá</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TenMatHang</td>
+                    <td>@item.Gia.ToString("N0") đ</td>
+                    <td>@item.SoLuong</td>
+                    <td>@item.TongTien.ToString("N0") đ</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="text-end"><strong>Tổng cộng:</strong></td>
+                <td><strong>@Model.Sum(x => x.TongTien).ToString("N0") đ</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="mt-3">
+        <a href="/" class="btn btn-primary">Tiếp tục mua hàng</a>
+        <a asp-action="Checkout" asp-controller="GioHang" class="btn btn-success">Thanh toán đơn hàng</a>
+    </div>
+</div>

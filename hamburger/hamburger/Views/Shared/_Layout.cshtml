@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Chompy</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    
+    <style>
+        body { background-color: #f4f4f4 !important; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-x: hidden; }
+        .search-box { border-radius: 20px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); padding: 5px 15px; transition: all 0.3s; width: 200px; }
+        .search-box:focus-within { background: #fff; box-shadow: 0 0 10px rgba(255,193,7,0.5); width: 280px !important; }
+        .search-box input { background: transparent; border: none; color: #fff; outline: none; width: 100%; }
+        .search-box:focus-within input { color: #333; }
+        .cart-icon { transition: transform 0.3s; display: inline-block; text-decoration: none; }
+        .cart-icon:hover { transform: scale(1.2) rotate(-10deg); color: #ffc107 !important; }
+        .navbar { transition: all 0.3s; padding: 10px 0; }
+        .nav-link { font-weight: 500; }
+        .nav-link:hover { color: #ffc107 !important; }
+        
+        /* CSS FOOTER */
+        .footer-link { text-decoration: none; color: #adb5bd; transition: 0.3s; font-size: 0.9rem; }
+        .footer-link:hover { color: #ffc107; padding-left: 5px; }
+        .social-icon { width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,0.1); color: white; transition: 0.3s; text-decoration: none; }
+        .social-icon:hover { background: #ffc107; color: black; transform: translateY(-3px); }
+
+        #searchSuggestions { top: 100%; left: 0; right: 0; z-index: 9999; background: white; border-radius: 12px; overflow: hidden; margin-top: 8px; min-width: 310px; }
+        .suggestion-item { transition: all 0.2s; border-bottom: 1px solid #f1f1f1; padding: 10px; }
+        .suggestion-item:hover { background-color: #fffdf5; }
+        
+        .quick-add-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: #ffc107; color: #000; display: flex; align-items: center; justify-content: center; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .quick-add-btn:hover { background: #ff9800; transform: scale(1.1); }
+        .quick-add-btn.success { background: #198754 !important; color: white !important; }
+
+        /* Style cho Dropdown Admin chuyên nghiệp */
+        .dropdown-menu { border-radius: 15px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .dropdown-item { transition: all 0.2s; border-radius: 8px; margin: 0 8px; width: calc(100% - 16px); }
+        .dropdown-item:hover { background-color: #fff8e1; color: #ffc107; }
+    </style>
+</head>
+<body>
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-lg">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-warning fs-3" asp-controller="Home" asp-action="Index">
+                    <i class="fa-solid fa-burger me-2"></i>CHOMPY
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Menu">Thực đơn</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Offers">Khuyến mãi</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Contact">Liên hệ</a></li>
+                    </ul>
+
+                    <div class="d-flex me-lg-4 my-2 my-lg-0 position-relative" id="searchContainer">
+                        <div class="search-box d-flex align-items-center">
+                            <i class="fa-solid fa-magnifying-glass text-warning me-2"></i>
+                            <input type="text" id="searchInput" placeholder="Tìm món ăn..." autocomplete="off">
+                        </div>
+                        <div id="searchSuggestions" class="position-absolute shadow-lg d-none"></div>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <a asp-controller="Cart" asp-action="Index" class="text-light me-4 position-relative cart-icon">
+                            <i class="fa-solid fa-cart-shopping fs-5"></i>
+                            <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;">0</span>
+                        </a>
+
+                        @using Microsoft.AspNetCore.Http
+                        @if (Context.Session.GetString("UserName") != null)
+                        {
+                            <div class="dropdown">
+                                <a class="nav-link dropdown-toggle text-warning fw-bold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fa-solid fa-user-circle me-1"></i> @Context.Session.GetString("UserName")
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow mt-2" aria-labelledby="userDropdown" style="min-width: 220px;">
+                                    <li class="dropdown-header text-dark fw-bold border-bottom mb-2">TÀI KHOẢN</li>
+                                    <li><a class="dropdown-item small py-2" asp-controller="Account" asp-action="Profile"><i class="fa-solid fa-id-card me-2 text-secondary"></i>Hồ sơ của tôi</a></li>
+                                    
+                                    @* PHÂN QUYỀN HIỂN THỊ DƯỚI HỒ SƠ *@
+                                    @if (Context.Session.GetString("Role") == "Admin")
+                                    {
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li class="dropdown-header text-danger fw-bold small">QUẢN TRỊ VIÊN</li>
+                                        <li><a class="dropdown-item small py-2 fw-bold text-primary" asp-controller="Admin" asp-action="Revenue"><i class="fa-solid fa-chart-line me-2"></i>Doanh thu cửa hàng</a></li>
+                                        <li><a class="dropdown-item small py-2 fw-bold text-success" asp-controller="Admin" asp-action="Orders"><i class="fa-solid fa-receipt me-2"></i>Quản lý đơn hàng</a></li>
+                                        <li><a class="dropdown-item small py-2 fw-bold text-info" asp-controller="Admin" asp-action="ManageBurgers"><i class="fa-solid fa-box-archive me-2"></i>Quản lý sản phẩm</a></li>
+                                    }
+                                    else
+                                    {
+                                        <li><a class="dropdown-item small py-2" asp-controller="Order" asp-action="MyOrders"><i class="fa-solid fa-clock-history me-2 text-secondary"></i>Lịch sử mua hàng</a></li>
+                                    }
+                                    
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item small text-danger fw-bold py-2" asp-controller="Account" asp-action="Logout">
+                                            <i class="fa-solid fa-power-off me-2"></i>Đăng xuất
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline-warning btn-sm me-2 fw-bold px-3" asp-controller="Account" asp-action="Register" style="border-radius: 20px;">Đăng ký</a>
+                            <a class="btn btn-warning btn-sm text-dark fw-bold px-3" asp-controller="Account" asp-action="Login" style="border-radius: 20px;">Đăng nhập</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">@RenderBody()</main>
+
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-warning fw-bold mb-3"><i class="fa-solid fa-burger me-2"></i>CHOMPY</h5>
+                    <p class="small text-secondary mb-4">
+                        Mang hương vị hoàng gia đến từng bữa ăn của bạn.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="fw-bold mb-4 text-warning text-uppercase">Danh mục</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a asp-controller="Home" asp-action="Index" class="footer-link">Trang chủ</a></li>
+                        <li class="mb-2"><a asp-controller="Home" asp-action="Menu" class="footer-link">Thực đơn</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="fw-bold mb-4 text-warning text-uppercase">Liên hệ</h6>
+                    <p class="small text-secondary mb-2"><i class="fa-solid fa-location-dot text-warning me-2"></i> 475A Điện Biên Phủ, HCM</p>
+                    <p class="small text-secondary mb-2"><i class="fa-solid fa-phone text-warning me-2"></i> Hotline: 1900 4994</p>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary opacity-25">
+            <div class="text-center">
+                <p class="small text-secondary mb-0">&copy; 2026 - <b>CHOMPY</b>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        $(document).ready(function () {
+            // Cập nhật giỏ hàng ngay khi load trang
+            $.get('/Cart/GetCartCount', function (count) {
+                $('#cart-count').text(count);
+            });
+
+            // Tìm kiếm gợi ý (giữ nguyên logic của fen)
+            $('#searchInput').on('input', function () {
+                var term = $(this).val();
+                if (term.length < 1) {
+                    $('#searchSuggestions').addClass('d-none');
+                    return;
+                }
+                $.get('/Home/SearchSuggest', { term: term }, function (data) {
+                    if (data && data.length > 0) {
+                        var html = '';
+                        data.forEach(function (item) {
+                            var numericPrice = parseInt(item.price.replace(/[^0-9]/g, ''));
+                            var safeName = item.label.replace(/'/g, "\\'");
+                            html += `<div class="suggestion-item d-flex align-items-center justify-content-between p-2">
+                                <div class="d-flex align-items-center" style="cursor:pointer; flex-grow: 1;" onclick="location.href='/Home/Menu'">
+                                    <img src="${item.img}" style="width:40px; height:40px; object-fit:cover" class="rounded me-3">
+                                    <div style="text-align: left;">
+                                        <div class="fw-bold small text-dark">${item.label}</div>
+                                        <div class="text-danger fw-bold" style="font-size: 0.75rem;">${item.price} đ</div>
+                                    </div>
+                                </div>
+                                <button type="button" class="quick-add-btn js-quick-add" data-id="${item.id}" data-name="${safeName}" data-price="${numericPrice}" data-img="${item.img}">
+                                    <i class="fa-solid fa-plus small"></i>
+                                </button>
+                            </div>`;
+                        });
+                        $('#searchSuggestions').html(html).removeClass('d-none');
+                    } else {
+                        $('#searchSuggestions').addClass('d-none');
+                    }
+                });
+            });
+
+            // Đóng menu gợi ý khi click ngoài
+            $(document).on('click', function (e) {
+                if (!$(e.target).closest('#searchContainer').length) {
+                    $('#searchSuggestions').addClass('d-none');
+                }
+            });
+        });
+
+        // Hàm thêm giỏ hàng Ajax (đã gộp từ script dưới của fen)
+        function addToCart(id, name, price, image) {
+            $.ajax({
+                url: '/Cart/AddToCart',
+                type: 'POST',
+                data: { id: id, name: name, price: price, image: image },
+                success: function (response) {
+                    if (response.success) {
+                        $('#cart-count').text(response.totalItems);
+                        $('.cart-icon').addClass('fa-bounce text-warning');
+                        setTimeout(function() { $('.cart-icon').removeClass('fa-bounce text-warning'); }, 800);
+                    }
+                }
+            });
+        }
+
+        $(document).on('click', '.js-quick-add', function (e) {
+            e.preventDefault(); e.stopPropagation();
+            var $btn = $(this);
+            addToCart($btn.data('id'), $btn.data('name'), $btn.data('price'), $btn.data('img'));
+            var originalIcon = $btn.html();
+            $btn.addClass('success').html('<i class="fa-solid fa-check"></i>');
+            setTimeout(function() { $btn.removeClass('success').html(originalIcon); }, 1000);
+        });
+    </script>
+</body>
+</html>

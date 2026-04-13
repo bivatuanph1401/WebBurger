@@ -1,0 +1,96 @@
+﻿@model hamburger.Models.MenuViewModel
+@{ ViewData["Title"] = "Thực Đơn - Burger Store"; }
+
+<style>
+    .nav-pills .nav-link { color: #333; font-weight: 600; border-radius: 30px; padding: 8px 20px; margin: 5px; transition: all 0.3s ease; background-color: #fff; border: 1px solid #eee; }
+    .nav-pills .nav-link.active { background-color: #ffc107 !important; color: #000 !important; border-color: #ffc107; box-shadow: 0 4px 12px rgba(255, 193, 7, 0.4); }
+    .menu-card { border-radius: 15px; border: none !important; transition: all 0.4s; background-color: #fff !important; height: 100%; }
+    .menu-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important; }
+    .img-frame { height: 160px; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 15px; }
+    .img-frame img { max-height: 100%; max-width: 100%; object-fit: contain; transition: transform 0.5s ease; }
+    .menu-card:hover .img-frame img { transform: scale(1.15) rotate(3deg); }
+</style>
+
+<div class="container py-5" style="margin-top: 30px;">
+    <div class="d-flex justify-content-center mb-5 flex-wrap">
+        <ul class="nav nav-pills shadow-sm p-2 bg-white" id="pills-tab" role="tablist" style="border-radius: 40px;">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pills-all" type="button">🏠 Tất cả</button>
+            </li>
+            @foreach (var cat in Model.Categories) {
+                <li class="nav-item">
+                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pills-cat-@cat.Id" type="button">
+                        @{ 
+                            string icon = cat.Name switch { 
+                                "Món mới" => "✨", "Bán chạy" => "🔥", "Combo" => "🍱", 
+                                "Burger" => "🍔", "Đồ ăn kèm" => "🍟", "Salad" => "🥗", 
+                                "Thức uống" => "🥤", "Tráng miệng" => "🍰", _ => "🍴" 
+                            }; 
+                        }
+                        @icon @cat.Name
+                    </button>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <div class="tab-content" id="pills-tabContent">
+        <div class="tab-pane fade show active" id="pills-all" role="tabpanel">
+            <div class="row row-cols-2 row-cols-md-4 g-4">
+                @if (Model.AllBurgers != null && Model.AllBurgers.Any()) {
+                    foreach (var item in Model.AllBurgers) { @Html.Raw(RenderCard(item)) }
+                }
+            </div>
+        </div>
+
+        @foreach (var cat in Model.Categories) {
+            <div class="tab-pane fade" id="pills-cat-@cat.Id" role="tabpanel">
+                <div class="row row-cols-2 row-cols-md-4 g-4">
+                    @{
+                        // SỬA ĐỔI QUAN TRỌNG: Lọc gắt gao theo CategoryId trước
+                        var filteredItems = Model.AllBurgers.Where(x => x.CategoryId == cat.Id).ToList();
+
+                        // Nếu lọc theo ID không ra món, mới thử lọc theo các flag (IsNew, IsBestSeller) cho các tab đặc biệt
+                        if (!filteredItems.Any())
+                        {
+                            filteredItems = Model.AllBurgers.Where(x => 
+                                (cat.Name == "Món mới" && x.IsNew) || 
+                                (cat.Name == "Bán chạy" && x.IsBestSeller) ||
+                                (cat.Name == "Combo" && x.IsCombo)
+                            ).ToList();
+                        }
+
+                        if (filteredItems.Any()) {
+                            foreach (var item in filteredItems) { @Html.Raw(RenderCard(item)) }
+                        } else {
+                            <div class="col-12 text-center py-5"><p class="text-muted">Chưa có món nào trong danh mục @cat.Name.</p></div>
+                        }
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@functions {
+    public string RenderCard(hamburger.Models.Burger item) {
+        return $@"
+        <div class='col' data-aos='fade-up'>
+            <div class='card h-100 shadow-sm menu-card'>
+                <div class='img-frame'>
+                    <img src='{item.ImageUrl}' class='card-img-top' onerror=""this.src='/images/no-image.png'"">
+                </div>
+                <div class='card-body text-center p-2 d-flex flex-column'>
+                    <h6 class='fw-bold mb-2 text-dark' style='height: 40px; overflow: hidden;'>{item.Name}</h6>
+                    <h6 class='text-danger fw-bold mt-auto mb-0'>{Convert.ToDouble(item.Price).ToString("N0")} đ</h6>
+                </div>
+                <div class='card-footer bg-transparent border-0 pb-3 pt-0'>
+                    <button class='btn btn-warning btn-sm w-100 fw-bold shadow-sm' style='border-radius: 12px;'
+                            onclick=""addToCart({item.Id}, '{item.Name.Replace("'", "\\'")}', {item.Price}, '{item.ImageUrl}')"">
+                        <i class='fa-solid fa-cart-plus me-1'></i> ĐẶT MÓN
+                    </button>
+                </div>
+            </div>
+        </div>";
+    }
+}

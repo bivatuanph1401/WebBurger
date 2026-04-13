@@ -1,0 +1,350 @@
+﻿@model List<hamburger.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ Hàng - Burger Store";
+}
+
+<style>
+    .payment-option {
+        transition: all 0.3s ease;
+        border: 2px solid #f8f9fa !important;
+        cursor: pointer;
+        position: relative;
+    }
+    .payment-option:hover {
+        border-color: #ffc107 !important;
+        background-color: #fffdf5;
+    }
+    .payment-check {
+        display: none;
+    }
+    .payment-check:checked + .payment-content {
+        border-color: #ffc107 !important;
+        background-color: #fffdf5;
+    }
+    .input-custom {
+        border: none !important;
+        background-color: #f8f9fa !important;
+        padding: 12px 15px !important;
+        border-radius: 10px !important;
+    }
+    .input-custom:focus {
+        box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.2) !important;
+        background-color: #fff !important;
+    }
+    #successState { display: none; }
+
+    /* CSS cho nút tăng giảm số lượng */
+    .qty-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        background: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+        font-weight: bold;
+    }
+    .qty-btn:hover {
+        background: #ffc107;
+        border-color: #ffc107;
+    }
+</style>
+
+<div class="container py-5" style="margin-top: 50px;">
+    <h2 class="fw-bold mb-4"><i class="fa-solid fa-cart-shopping text-warning me-2"></i>GIỎ HÀNG CỦA BẠN</h2>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm p-3 mb-4" style="border-radius: 15px;">
+                <div class="table-responsive">
+                    <table class="table align-middle border-0">
+                        <thead class="text-muted small uppercase">
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th class="text-center">Số lượng</th>
+                                <th class="text-end">Giá tiền</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                @foreach (var item in Model)
+                                {
+                                    <tr id="row-@item.BurgerId">
+                                        <td style="width: 40%;">
+                                            <div class="d-flex align-items-center">
+                                                <img src="@item.ImageUrl" class="rounded" style="width: 60px; height: 60px; object-fit: cover;" onerror="this.src='/images/no-image.png'">
+                                                <div class="ms-3">
+                                                    <h6 class="fw-bold mb-0" style="font-size: 0.9rem;">@item.Name</h6>
+                                                    <span class="text-muted small">@item.Price.ToString("N0") đ</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="d-flex align-items-center justify-content-center">
+                                                <button type="button" class="qty-btn" onclick="updateQty(@item.BurgerId, -1)">-</button>
+                                                <span class="mx-3 fw-bold" id="qty-@item.BurgerId">@item.Quantity</span>
+                                                <button type="button" class="qty-btn" onclick="updateQty(@item.BurgerId, 1)">+</button>
+                                            </div>
+                                        </td>
+                                        <td class="text-end fw-bold">@((item.Price * item.Quantity).ToString("N0")) đ</td>
+                                        <td class="text-end">
+                                            <button type="button" class="btn btn-link text-danger p-0" onclick="removeItem(@item.BurgerId)">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center py-5">
+                                        <p class="text-muted">Giỏ hàng đang trống.</p>
+                                        <a asp-controller="Home" asp-action="Menu" class="btn btn-warning fw-bold">ĐẶT MÓN NGAY</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm p-4" style="border-radius: 15px;">
+                <h5 class="fw-bold mb-4"><i class="fa-solid fa-truck-fast text-warning me-2"></i>THÔNG TIN GIAO HÀNG</h5>
+                <form id="orderForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="small fw-bold mb-2">HỌ TÊN NGƯỜI NHẬN *</label>
+                            <input type="text" id="custName" class="form-control input-custom" placeholder="Nhập họ và tên" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="small fw-bold mb-2">SỐ ĐIỆN THOẠI *</label>
+                            <input type="tel" id="custPhone" class="form-control input-custom" placeholder="Nhập số điện thoại" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="small fw-bold mb-2">ĐỊA CHỈ NHẬN HÀNG *</label>
+                            <input type="text" id="custAddress" class="form-control input-custom" placeholder="Số nhà, tên đường, phường/xã, quận/huyện..." required>
+                        </div>
+                        <div class="col-12">
+                            <label class="small fw-bold mb-2">GHI CHÚ (NẾU CÓ)</label>
+                            <textarea id="custNote" class="form-control input-custom" rows="2" placeholder="Ví dụ: Giao giờ hành chính, ít hành..."></textarea>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold mt-4 mb-3" style="font-size: 1rem;">HÌNH THỨC THANH TOÁN</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="w-100">
+                                <input type="radio" name="paymentMethod" value="COD" class="payment-check" checked>
+                                <div class="payment-option payment-content rounded p-3 d-flex align-items-center">
+                                    <i class="fa-solid fa-hand-holding-dollar fs-3 text-success me-3"></i>
+                                    <div>
+                                        <span class="fw-bold d-block">Tiền mặt (COD)</span>
+                                        <small class="text-muted small">Thanh toán khi nhận hàng</small>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="w-100">
+                                <input type="radio" name="paymentMethod" value="BANK" class="payment-check">
+                                <div class="payment-option payment-content rounded p-3 d-flex align-items-center">
+                                    <i class="fa-solid fa-building-columns fs-3 text-primary me-3"></i>
+                                    <div>
+                                        <span class="fw-bold d-block">Chuyển khoản</span>
+                                        <small class="text-muted small">Quét mã VietQR nhanh chóng</small>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4 sticky-top" style="border-radius: 15px; top: 100px;">
+                <h5 class="fw-bold mb-4">CHI TIẾT THANH TOÁN</h5>
+                
+                <div class="mb-4">
+                    <label class="small fw-bold text-muted mb-2 text-uppercase">Mã giảm giá</label>
+                    <div class="input-group">
+                        <input type="text" id="voucherCode" class="form-control border-warning shadow-none" placeholder="Ví dụ: BURGER50" style="border-radius: 10px 0 0 10px;">
+                        <button class="btn btn-warning fw-bold px-3" onclick="applyVoucher()" style="border-radius: 0 10px 10px 0;">ÁP DỤNG</button>
+                    </div>
+                    <div id="voucherMsg" class="small mt-2 fw-bold"></div>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Tạm tính:</span>
+                    <span id="sub-total" class="fw-bold">@(Model?.Sum(x => x.Price * x.Quantity).ToString("N0") ?? "0") đ</span>
+                </div>
+                
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Giảm giá:</span>
+                    <span id="discount-amount" class="text-success fw-bold">- 0 đ</span>
+                </div>
+                
+                <hr class="my-3 opacity-25">
+                
+                <div class="d-flex justify-content-between mb-4">
+                    <span class="fw-bold fs-5">Thành tiền:</span>
+                    <span id="final-total" class="fw-bold fs-5 text-danger">@(Model?.Sum(x => x.Price * x.Quantity).ToString("N0") ?? "0") đ</span>
+                </div>
+
+                <button type="button" onclick="confirmOrder()" class="btn btn-warning w-100 py-3 fw-bold fs-5 shadow" style="border-radius: 12px;">
+                    XÁC NHẬN ĐẶT HÀNG <i class="fa-solid fa-circle-check ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="qrModal" data-bs-backdrop="static" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header border-0 pb-0 justify-content-center">
+                <h5 class="fw-bold mt-2">THANH TOÁN ĐƠN HÀNG</h5>
+            </div>
+            
+            <div class="modal-body text-center py-4" id="qrBody">
+                <div id="waitingState">
+                    <p class="text-muted small mb-3">Vui lòng quét mã để thanh toán số tiền:</p>
+                    <h3 class="text-danger fw-bold mb-4" id="qrAmount">0 đ</h3>
+                    
+                    <div class="bg-light p-3 d-inline-block rounded-4 mb-4 shadow-sm">
+                        <img src="https://api.vietqr.io/image/970422-0355106101-lS8zD3m.jpg?accountName=BURGER%20STORE&amount=100000" 
+                             id="imgQR" class="img-fluid" style="max-width: 250px;">
+                    </div>
+                    
+                    <div class="d-flex align-items-center justify-content-center text-warning fw-bold mb-2">
+                        <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                        <span>Đang chờ xác nhận giao dịch...</span>
+                    </div>
+                </div>
+
+                <div id="successState">
+                    <div class="py-5">
+                        <i class="fa-solid fa-circle-check text-success" style="font-size: 80px;"></i>
+                        <h3 class="fw-bold text-success mt-4">THANH TOÁN THÀNH CÔNG!</h3>
+                        <p class="text-muted">Đang quay về trang chủ...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer border-0 px-4 pb-4 justify-content-center">
+                <button type="button" id="btnCancelQr" class="btn btn-light text-muted w-100" data-bs-dismiss="modal">HỦY GIAO DỊCH</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // 1. TĂNG GIẢM SỐ LƯỢNG (ĐÃ THÊM THÔNG BÁO KHI VỀ 0)
+        function updateQty(id, delta) {
+            // Lấy con số hiện tại từ màn hình
+            var currentQty = parseInt($('#qty-' + id).text());
+
+            // Nếu đang là 1 mà khách bấm nút giảm (-)
+            if (currentQty === 1 && delta === -1) {
+                if (confirm("Số lượng sẽ về 0 và món ăn sẽ bị xóa khỏi giỏ hàng. Bạn đồng ý chứ?")) {
+                    processUpdate(id, delta);
+                }
+            } else {
+                processUpdate(id, delta);
+            }
+        }
+
+        // Hàm gửi dữ liệu cập nhật
+        function processUpdate(id, delta) {
+            $.post('/Cart/UpdateQuantity', { id: id, delta: delta }, function (res) {
+                if (res.success) {
+                    location.reload(); 
+                }
+            });
+        }
+
+        // 2. XÓA MÓN (ĐÃ THÊM THÔNG BÁO XÁC NHẬN)
+        function removeItem(id) {
+            if (confirm("⚠️ Bạn có chắc chắn muốn xóa món này khỏi giỏ hàng không?")) {
+                $.post('/Cart/RemoveItem', { id: id }, function (res) {
+                    if (res.success) {
+                        alert("Đã xóa sản phẩm thành công!");
+                        location.reload();
+                    }
+                });
+            }
+        }
+
+        // 3. VOUCHER (Giữ nguyên)
+        function applyVoucher() {
+            var code = $('#voucherCode').val();
+            if (!code) {
+                $('#voucherMsg').text("Vui lòng nhập mã!").addClass('text-danger').removeClass('text-success');
+                return;
+            }
+            $.post('/Cart/ApplyVoucher', { code: code }, function (res) {
+                if (res.success) {
+                    $('#voucherMsg').text(res.message).addClass('text-success').removeClass('text-danger');
+                    $('#discount-amount').text("- " + res.discount.toLocaleString() + " đ");
+                    $('#final-total').text(res.finalTotal.toLocaleString() + " đ");
+                } else {
+                    $('#voucherMsg').text(res.message).addClass('text-danger').removeClass('text-success');
+                    $('#discount-amount').text("- 0 đ");
+                    $('#final-total').text($('#sub-total').text());
+                }
+            });
+        }
+
+        // 4. XÁC NHẬN ĐẶT HÀNG (Giữ nguyên)
+        function confirmOrder() {
+            var hasItems = @(Model?.Any() == true ? "true" : "false");
+            if (hasItems === "false") {
+                alert("Giỏ hàng trống!");
+                return;
+            }
+
+            if (!$('#custName').val() || !$('#custPhone').val() || !$('#custAddress').val()) {
+                alert("Vui lòng điền đủ thông tin giao hàng!");
+                return;
+            }
+
+            var payment = $('input[name="paymentMethod"]:checked').val();
+            var total = $('#final-total').text();
+
+            if (payment === "BANK") {
+                $('#qrAmount').text(total);
+                $('#waitingState').show();
+                $('#successState').hide();
+                $('#btnCancelQr').show();
+                new bootstrap.Modal(document.getElementById('qrModal')).show();
+                setTimeout(autoApprovePayment, 5000);
+            } else {
+                finalSubmit();
+            }
+        }
+
+        function autoApprovePayment() {
+            $('#waitingState').fadeOut(300, function() {
+                $('#successState').fadeIn(500);
+                $('#btnCancelQr').hide();
+            });
+            setTimeout(function() { window.location.href = '/Home/Index'; }, 3000);
+        }
+
+        function finalSubmit() {
+            alert("Đặt hàng thành công!");
+            window.location.href = '/Home/Index';
+        }
+
+        $('#voucherCode').keypress(function (e) {
+            if (e.which == 13) { applyVoucher(); return false; }
+        });
+    </script>
+}

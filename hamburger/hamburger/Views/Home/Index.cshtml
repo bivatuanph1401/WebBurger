@@ -1,0 +1,177 @@
+﻿@model hamburger.Models.HomeViewModel
+
+@{
+    ViewData["Title"] = "Trang Chủ - Burger Kingdom";
+}
+
+<style>
+    /* 1. Khóa chiều cao card gọn gàng hơn */
+    .burger-card {
+        transition: all 0.3s ease-in-out;
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #e0e0e0 !important;
+        background-color: #ffffff !important;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    /* 2. Thu nhỏ khung ảnh xuống 150px */
+    .img-container {
+        height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        background-color: #fff;
+    }
+
+    /* 3. Căn chỉnh chữ nhỏ lại */
+    .card-title-fixed {
+        height: 40px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 0.9rem;
+        font-weight: bold;
+        margin-bottom: 4px;
+    }
+
+    .card-text-fixed {
+        height: 35px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 0.75rem;
+        line-height: 1.2;
+        color: #6c757d;
+    }
+
+    .hover-shadow:hover {
+        transform: translateY(-3px) !important;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1) !important;
+    }
+</style>
+
+@* --- PHẦN SLIDE ĐÃ ĐƯỢC LÀM SẠCH --- *@
+<div id="burgerCarousel" class="carousel slide shadow-sm mb-4" data-bs-ride="carousel">
+    <div class="carousel-inner" style="border-radius: 12px; overflow: hidden;">
+        @for (int i = 1; i <= 6; i++)
+        {
+            <div class="carousel-item @(i == 1 ? "active" : "")" data-bs-interval="3000">
+                <img src="~/images/banner@(i).jpg" class="d-block w-100" style="height: 550px; object-fit: cover;" onerror="this.src='/images/banner-default.jpg'">
+                </div>
+            }
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#burgerCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#burgerCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <div class="container">
+        <section class="mb-5">
+            <h5 class="fw-bold border-start border-4 border-success ps-3 mb-4 text-uppercase">✨ Món mới ra lò</h5>
+            <div class="row row-cols-2 row-cols-md-4 g-3">
+                @if (Model.NewArrivals != null)
+                {
+                    @foreach (var item in Model.NewArrivals)
+                    {
+                        @Html.Raw(RenderCard(item, "bg-success", "NEW"))
+                    }
+                }
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h5 class="fw-bold border-start border-4 border-danger ps-3 mb-4 text-uppercase">🔥 Bán chạy nhất</h5>
+            <div class="row row-cols-2 row-cols-md-4 g-3">
+                @if (Model.BestSellers != null)
+                {
+                    @foreach (var item in Model.BestSellers)
+                    {
+                        @Html.Raw(RenderCard(item, "bg-danger", "BEST"))
+                    }
+                }
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h5 class="fw-bold border-start border-4 border-primary ps-3 mb-4 text-uppercase">🍱 Combo tiết kiệm</h5>
+            <div class="row row-cols-2 row-cols-md-4 g-3">
+                @if (Model.Combos != null)
+                {
+                    @foreach (var item in Model.Combos)
+                    {
+                        @Html.Raw(RenderCard(item, "bg-primary", "COMBO"))
+                    }
+                }
+            </div>
+        </section>
+    </div>
+
+@functions {
+    public string RenderCard(hamburger.Models.Burger item, string colorClass, string badgeText)
+    {
+        return $@"
+        <div class='col'>
+            <div class='card h-100 border-0 shadow-sm hover-shadow burger-card'>
+                <div class='position-relative img-container'>
+                    <img src='{item.ImageUrl}' class='card-img-top' style='max-height: 100%; object-fit: contain;' onerror=""this.src='/images/no-image.png'"" loading='lazy'>
+                    <span class='position-absolute top-0 start-0 m-2 badge {colorClass}' style='font-size: 0.65rem;'>{badgeText}</span>
+                </div>
+                <div class='card-body text-center p-2'>
+                    <h6 class='card-title-fixed'>{item.Name}</h6>
+                    <p class='card-text-fixed'>{item.Description}</p>
+                    <h6 class='text-danger fw-bold mb-0'>{item.Price.ToString("N0")} đ</h6>
+                </div>
+                <div class='card-footer bg-transparent border-0 pb-3 px-2'>
+                    <button class='btn btn-warning w-100 btn-sm fw-bold shadow-sm' 
+                            style='border-radius: 8px;' 
+                            onclick=""addToCart({item.Id}, '{item.Name.Replace("'", "\\'")}', {item.Price}, '{item.ImageUrl}')"">
+                        🛒 Mua ngay
+                    </button>
+                </div>
+            </div>
+        </div>";
+    }
+}
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        function addToCart(id, name, price, image) {
+        // Gửi yêu cầu thêm vào giỏ hàng đến CartController
+        $.ajax({
+        url: '/Cart/AddToCart',
+        type: 'POST',
+        data: {
+        id: id,
+        name: name,
+        price: price,
+        image: image
+        },
+        success: function (res) {
+        if (res.success) {
+        // Hiển thị thông báo nhỏ hoặc cập nhật số lượng trên icon giỏ hàng (nếu có)
+        alert("Đã thêm " + name + " vào giỏ hàng thành công!");
+                        
+        // Nếu fen có cái icon giỏ hàng ở Header, hãy cập nhật số lượng ở đây
+        if ($('#cart-count').length > 0) {
+        $('#cart-count').text(res.totalItems);
+        }
+        } else {
+        alert("Có lỗi xảy ra khi thêm vào giỏ hàng.");
+        }
+        },
+        error: function () {
+        alert("Không thể kết nối đến máy chủ.");
+        }
+        });
+        }
+    </script>
+}

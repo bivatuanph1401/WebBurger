@@ -1,0 +1,96 @@
+﻿@using Microsoft.AspNetCore.Http
+@using Newtonsoft.Json
+@inject IHttpContextAccessor HttpContextAccessor
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BanHang</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BanHang.styles.css" asp-append-version="true" />
+    <style>
+            /* Thêm chút style cho thanh search sáng sủa */
+            .search-box { border-radius: 20px; border: 1px solid #ced4da; padding: 5px 20px; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold text-primary" asp-area="" asp-controller="Home" asp-action="Index">BanHang</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        
+                        @* BÀI 6: Chỉ Admin mới thấy Menu này *@
+                        @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-danger fw-bold" href="#" role="button" data-bs-toggle="dropdown">
+                                    QUẢN TRỊ
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="MatHangs" asp-action="Index">Quản lý sản phẩm</a></li>
+                                    <li><a class="dropdown-item" asp-controller="AdminDonHang" asp-action="Index">Quản lý đơn hàng</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+
+                    @* Thanh tìm kiếm *@
+                    <form class="d-flex mx-auto w-50" asp-controller="Home" asp-action="Index" method="get">
+                        <input name="searchString" class="form-control search-box me-2" type="search" placeholder="Tìm sản phẩm...">
+                        <button class="btn btn-outline-primary rounded-pill" type="submit">Tìm</button>
+                    </form>
+
+                    <div class="d-flex align-items-center">
+                        @* Biểu tượng Giỏ hàng nhảy số *@
+                        <a class="btn btn-outline-dark position-relative rounded-pill me-3" asp-controller="GioHang" asp-action="Index">
+                            <i class="bi bi-cart3"></i>
+                            @{
+                                var sessionData = HttpContextAccessor.HttpContext.Session.GetString("GioHang");
+                                var cartCount = 0;
+                                if (!string.IsNullOrEmpty(sessionData))
+                                {
+                                    var cart = JsonConvert.DeserializeObject<List<BanHang.Models.CartItem>>(sessionData);
+                                    cartCount = cart.Sum(x => x.SoLuong);
+                                }
+                            }
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                @cartCount
+                            </span>
+                        </a>
+
+                        @* Login Partial *@
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container text-center py-3">
+            &copy; 2026 - <strong>BanHang Store</strong> - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

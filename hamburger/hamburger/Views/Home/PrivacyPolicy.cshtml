@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Quy trình Giao nhận - Burger Kingdom";
+}
+<style>
+    #shipping { scroll-margin-top: 100px; } 
+    .step-number {
+        width: 35px; height: 35px; background: #ffc107; color: #000;
+        border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        font-weight: bold; margin-right: 15px; flex-shrink: 0; font-size: 0.9rem;
+    }
+    .process-card { border: none; border-radius: 20px; background: #fff; transition: 0.3s; position: relative; }
+    .process-card:hover { transform: translateY(-5px); }
+    .process-line { position: relative; padding-left: 5px; }
+    .process-line::before {
+        content: ""; position: absolute; left: 22px; top: 35px; bottom: 0; width: 2px; background: #f0f0f0;
+    }
+    .step-item { position: relative; z-index: 1; margin-bottom: 25px; display: flex; }
+    .policy-box { padding: 15px; border-radius: 12px; border-left: 4px solid; margin-top: 10px; }
+</style>
+
+<div class="container py-5 mt-5" id="shipping">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark text-uppercase">Quy trình xử lý giao hàng</h2>
+        <div class="mx-auto bg-warning" style="height: 4px; width: 80px; border-radius: 2px;"></div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="process-card shadow-lg p-4 h-100 border-top border-5 border-success">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-success p-2 rounded-3 text-white me-3">
+                        <i class="fa-solid fa-credit-card fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold mb-0 text-success">Đơn đã thanh toán (Online)</h5>
+                </div>
+
+                <div class="process-line">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Xác nhận & Chế biến</h6>
+                            <p class="small text-secondary mb-0">Khi cửa hàng <b>Chấp nhận đơn</b>, hệ thống <b>không hoàn tiền</b> dưới mọi hình thức hủy đơn.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Giao hàng & Liên lạc</h6>
+                            <p class="small text-secondary mb-0">Shipper gọi tối đa <b>03 lần</b> (mỗi lần cách 5 phút). Quý khách vui lòng để ý điện thoại.</p>
+                        </div>
+                    </div>
+                    <div class="step-item mb-0">
+                        <div class="step-number bg-danger text-white">3</div>
+                        <div class="policy-box bg-danger bg-opacity-10 border-danger">
+                            <h6 class="fw-bold text-danger mb-1 small">XỬ LÝ VI PHẠM:</h6>
+                            <p class="small mb-0 text-dark">Nếu gọi quá 3 lần không nghe máy, đơn hàng thuộc <b>toàn quyền xử lý của Shipper</b>. Cửa hàng từ chối hoàn tiền.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="process-card shadow-lg p-4 h-100 border-top border-5 border-primary">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-primary p-2 rounded-3 text-white me-3">
+                        <i class="fa-solid fa-money-bill-wave fs-5"></i>
+                    </div>
+                    <h5 class="fw-bold mb-0 text-primary">Thanh toán tiền mặt (COD)</h5>
+                </div>
+
+                <div class="process-line">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Vận chuyển nhanh</h6>
+                            <p class="small text-secondary mb-0">Đơn hàng được chuyển cho đối tác vận chuyển ngay sau khi món ăn hoàn tất chế biến.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Xác minh & Chờ đợi</h6>
+                            <p class="small text-secondary mb-0">Shipper hỗ trợ đợi khách tối đa <b>10 phút</b> tại điểm giao. Quá thời gian này đơn sẽ bị hủy.</p>
+                        </div>
+                    </div>
+                    <div class="step-item mb-0">
+                        <div class="step-number bg-primary text-white">3</div>
+                        <div class="policy-box bg-primary bg-opacity-10 border-primary">
+                            <h6 class="fw-bold text-primary mb-1 small">XỬ LÝ "BOM HÀNG":</h6>
+                            <p class="small mb-0 text-dark">Trường hợp khách không nhận hàng, Shipper thực hiện <b>hoàn trả đồ ăn</b> về cửa hàng.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> @* Đóng thẻ row *@
+</div> @* Đóng thẻ container *@

@@ -1,0 +1,38 @@
+﻿@model hamburger.Models.User
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-lg p-4" style="border-radius: 20px;">
+                <div class="text-center mb-4">
+                    <i class="fa-solid fa-circle-user text-warning" style="font-size: 60px;"></i>
+                    <h3 class="fw-bold mt-2">ĐĂNG NHẬP</h3>
+                </div>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger small py-2">@ViewBag.Error</div>
+                }
+
+                <form asp-action="Login" method="post">
+                    <div class="mb-3">
+                        <label class="small fw-bold mb-1">EMAIL</label>
+                        <input type="email" name="email" class="form-control input-custom" placeholder="Nhập email của bạn" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="small fw-bold mb-1">MẬT KHẨU</label>
+                        <input type="password" name="password" class="form-control input-custom" placeholder="********" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 fw-bold py-2 shadow-sm" style="border-radius: 12px;">ĐĂNG NHẬP NGAY</button>
+                </form>
+                
+                <p class="text-center mt-4 mb-0 small">
+                    Chưa có tài khoản? <a asp-action="Register" class="text-warning fw-bold text-decoration-none">Đăng ký tại đây</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

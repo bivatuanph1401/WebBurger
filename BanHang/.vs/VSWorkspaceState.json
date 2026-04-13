@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\BanHang",
+    "\\BanHang\\Areas",
+    "\\BanHang\\Controllers",
+    "\\BanHang\\Views",
+    "\\BanHang\\Views\\GioHang",
+    "\\BanHang\\wwwroot"
+  ],
+  "SelectedNode": "\\BanHang\\Controllers\\MatHangsController.cs",
+  "PreviewInSolutionExplorer": false
+}
