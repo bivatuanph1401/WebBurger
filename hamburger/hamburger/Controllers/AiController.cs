@@ -16,8 +16,6 @@ namespace hamburger.Controllers
         private readonly ApplicationDbContext _db;
         private readonly IHttpClientFactory _httpClientFactory;
 
-        // 🚨 DÁN CÁI MÃ API KEY MỚI TINH KHỞI TẠO TỪ DỰ ÁN MỚI VÀO ĐÂY
-        private readonly string _apiKey = ;
 
         public AiController(ApplicationDbContext db, IHttpClientFactory httpClientFactory)
         {
