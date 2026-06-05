@@ -238,8 +238,7 @@
               "RelativeToolTip": "hamburger\\Views\\Ai\\Chat.cshtml",
               "ViewState": "AgIAAHkAAAAAAAAAAAAwwI8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-05T13:08:56.096Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-05T13:08:56.096Z"
             },
             {
               "$type": "Document",
@@ -249,7 +248,7 @@
               "RelativeDocumentMoniker": "hamburger\\Controllers\\AiController.cs",
               "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\AiController.cs",
               "RelativeToolTip": "hamburger\\Controllers\\AiController.cs",
-              "ViewState": "AgIAABkAAAAAAAAAAAAQwCYAAABfAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABMAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-05T13:08:02.485Z",
               "EditorCaption": ""
@@ -264,8 +263,7 @@
               "RelativeToolTip": "hamburger\\Migrations\\20260330142910_AddOrdersTable.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T14:29:10.808Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T14:29:10.808Z"
             },
             {
               "$type": "Document",
@@ -277,8 +275,7 @@
               "RelativeToolTip": "hamburger\\Views\\Admin\\Orders.cshtml",
               "ViewState": "AgIAAHkAAAAAAAAAAAAswJAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-13T06:45:11.655Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-13T06:45:11.655Z"
             },
             {
               "$type": "Document",
@@ -290,8 +287,7 @@
               "RelativeToolTip": "hamburger\\Views\\Order\\MyOrders.cshtml",
               "ViewState": "AgIAAG0AAAAAAAAAAAAwwIEAAAALAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-30T07:36:16.659Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T07:36:16.659Z"
             },
             {
               "$type": "Document",
@@ -303,8 +299,7 @@
               "RelativeToolTip": "hamburger\\Views\\Cart\\Checkout.cshtml",
               "ViewState": "AgIAAJEAAAAAAAAAAAAcwBIAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-29T08:22:47.576Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-29T08:22:47.576Z"
             },
             {
               "$type": "Document",
@@ -316,8 +311,7 @@
               "RelativeToolTip": "hamburger\\Views\\Cart\\OrderSuccess.cshtml",
               "ViewState": "AgIAABUAAAAAAAAAAAAAACYAAABxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-01T01:27:51.989Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-01T01:27:51.989Z"
             },
             {
               "$type": "Document",
@@ -329,8 +323,7 @@
               "RelativeToolTip": "hamburger\\Controllers\\OrderController.cs",
               "ViewState": "AgIAAAgAAAAAAAAAAAAxwBAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T07:35:29.421Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-30T07:35:29.421Z"
             },
             {
               "$type": "Document",
@@ -342,8 +335,7 @@
               "RelativeToolTip": "hamburger\\Program.cs",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAAA8AAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T05:40:49.103Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-26T05:40:49.103Z"
             },
             {
               "$type": "Document",
@@ -355,8 +347,7 @@
               "RelativeToolTip": "hamburger\\Controllers\\AccountController.cs",
               "ViewState": "AgIAAHYBAAAAAAAAAAAswIIBAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-27T09:33:44.072Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-27T09:33:44.072Z"
             },
             {
               "$type": "Document",
@@ -368,8 +359,7 @@
               "RelativeToolTip": "hamburger\\Controllers\\AdminController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAJMAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-12T16:30:20.72Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-12T16:30:20.72Z"
             },
             {
               "$type": "Document",
@@ -393,8 +383,7 @@
               "RelativeToolTip": "hamburger\\Controllers\\CartController.cs",
               "ViewState": "AgIAAGwBAAAAAAAAAAAwwIMBAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T15:38:24.791Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-26T15:38:24.791Z"
             },
             {
               "$type": "Document",
@@ -418,8 +407,7 @@
               "RelativeToolTip": "hamburger\\Views\\Home\\Index.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-26T05:47:13.678Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-26T05:47:13.678Z"
             },
             {
               "$type": "Document",
