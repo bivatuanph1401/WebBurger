@@ -23,6 +23,7 @@ namespace hamburger.Models
         public virtual Burger Burger { get; set; }
 
         // Lưu lại tên và giá tại thời điểm mua (đề phòng sau này bạn đổi giá Burger)
+        [NotMapped]
         public string ProductName { get; set; }
 
         public decimal Price { get; set; }

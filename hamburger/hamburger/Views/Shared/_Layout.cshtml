@@ -43,6 +43,56 @@
     </style>
 </head>
 <body>
+    <a href="/Cart/Index" id="mobile-floating-cart" class="d-md-none animate__animated animate__bounceIn">
+        <div class="cart-icon-wrapper">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cart-count-badge" class="badge bg-danger position-absolute">0</span>
+        </div>
+    </a>
+
+    <style>
+        #mobile-floating-cart {
+            display: none;
+        }
+        @@media (max-width: 767.98px) {
+            #mobile-floating-cart {
+                display: block !important;
+                position: fixed !important;
+                bottom: 25px;
+                right: 20px;
+                z-index: 9999 !important;
+            }
+            .cart-icon-wrapper {
+                background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+                color: #1a202c;
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                box-shadow: 0 8px 25px rgba(255, 152, 0, 0.4);
+                position: relative;
+                border: 2px solid #ffffff;
+                transition: transform 0.2s ease;
+            }
+            .cart-icon-wrapper:active {
+                transform: scale(0.9);
+            }
+            #cart-count-badge {
+                top: -5px;
+                right: -5px;
+                border-radius: 50%;
+                padding: 4px 8px;
+                font-size: 0.75rem;
+                font-weight: 700;
+                border: 2px solid #ffffff;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            }
+        }
+    </style>
+
     <header class="sticky-top">
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-lg">
             <div class="container">
@@ -69,7 +119,6 @@
                         </div>
                         <div id="searchSuggestions" class="position-absolute shadow-lg d-none"></div>
                     </div>
-
                     <div class="d-flex align-items-center">
                         <a asp-controller="Cart" asp-action="Index" class="text-light me-4 position-relative cart-icon">
                             <i class="fa-solid fa-cart-shopping fs-5"></i>
@@ -164,79 +213,102 @@
     @await RenderSectionAsync("Scripts", required: false)
     
     <script>
-        AOS.init({ duration: 1000, once: true });
+    AOS.init({ duration: 1000, once: true });
 
-        $(document).ready(function () {
-            // Cập nhật giỏ hàng ngay khi load trang
-            $.get('/Cart/GetCartCount', function (count) {
-                $('#cart-count').text(count);
-            });
+    $(document).ready(function () {
+        // Cập nhật số lượng giỏ hàng ngay khi vừa load trang (Đồng bộ cho cả PC lẫn Mobile)
+        $.get('/Cart/GetCartCount', function (count) {
+            $('#cart-count').text(count);
+            if ($('#cart-count-badge').length > 0) {
+                $('#cart-count-badge').text(count);
+            }
+        });
 
-            // Tìm kiếm gợi ý (giữ nguyên logic của fen)
-            $('#searchInput').on('input', function () {
-                var term = $(this).val();
-                if (term.length < 1) {
-                    $('#searchSuggestions').addClass('d-none');
-                    return;
-                }
-                $.get('/Home/SearchSuggest', { term: term }, function (data) {
-                    if (data && data.length > 0) {
-                        var html = '';
-                        data.forEach(function (item) {
-                            var numericPrice = parseInt(item.price.replace(/[^0-9]/g, ''));
-                            var safeName = item.label.replace(/'/g, "\\'");
-                            html += `<div class="suggestion-item d-flex align-items-center justify-content-between p-2">
-                                <div class="d-flex align-items-center" style="cursor:pointer; flex-grow: 1;" onclick="location.href='/Home/Menu'">
-                                    <img src="${item.img}" style="width:40px; height:40px; object-fit:cover" class="rounded me-3">
-                                    <div style="text-align: left;">
-                                        <div class="fw-bold small text-dark">${item.label}</div>
-                                        <div class="text-danger fw-bold" style="font-size: 0.75rem;">${item.price} đ</div>
-                                    </div>
-                                </div>
-                                <button type="button" class="quick-add-btn js-quick-add" data-id="${item.id}" data-name="${safeName}" data-price="${numericPrice}" data-img="${item.img}">
-                                    <i class="fa-solid fa-plus small"></i>
-                                </button>
-                            </div>`;
-                        });
-                        $('#searchSuggestions').html(html).removeClass('d-none');
-                    } else {
-                        $('#searchSuggestions').addClass('d-none');
-                    }
-                });
-            });
-
-            // Đóng menu gợi ý khi click ngoài
-            $(document).on('click', function (e) {
-                if (!$(e.target).closest('#searchContainer').length) {
+        // Tìm kiếm gợi ý (giữ nguyên logic của fen)
+        $('#searchInput').on('input', function () {
+            var term = $(this).val();
+            if (term.length < 1) {
+                $('#searchSuggestions').addClass('d-none');
+                return;
+            }
+            $.get('/Home/SearchSuggest', { term: term }, function (data) {
+                if (data && data.length > 0) {
+                    var html = '';
+                    data.forEach(function (item) {
+                        var numericPrice = parseInt(item.price.replace(/[^0-9]/g, ''));
+                        var safeName = item.label.replace(/'/g, "\\'");
+                        html += `<div class="suggestion-item d-flex align-items-center justify-content-between p-2">                            <div class="d-flex align-items-center" style="cursor:pointer; flex-grow: 1;" onclick="location.href='/Home/Menu'">                                <img src="${item.img}" style="width:40px; height:40px; object-fit:cover" class="rounded me-3">                                <div style="text-align: left;">                                    <div class="fw-bold small text-dark">${item.label}</div>                                    <div class="text-danger fw-bold" style="font-size: 0.75rem;">${item.price} đ</div>                                </div>                            </div>                            <button type="button" class="quick-add-btn js-quick-add" data-id="${item.id}" data-name="${safeName}" data-price="${numericPrice}" data-img="${item.img}">                                <i class="fa-solid fa-plus small"></i>                            </button>                        </div>`;
+                    });
+                    $('#searchSuggestions').html(html).removeClass('d-none');
+                } else {
                     $('#searchSuggestions').addClass('d-none');
                 }
             });
         });
 
-        // Hàm thêm giỏ hàng Ajax (đã gộp từ script dưới của fen)
-        function addToCart(id, name, price, image) {
-            $.ajax({
-                url: '/Cart/AddToCart',
-                type: 'POST',
-                data: { id: id, name: name, price: price, image: image },
-                success: function (response) {
-                    if (response.success) {
+        // Đóng menu gợi ý khi click ngoài
+        $(document).on('click', function (e) {
+            if (!$(e.target).closest('#searchContainer').length) {
+                $('#searchSuggestions').addClass('d-none');
+            }
+        });
+    });
+
+    // =========================================================================
+    // HÀM THÊM GIỎ HÀNG AJAX ĐÃ ĐỒNG BỘ TOÀN DIỆN CHO CẢ PC LẪN MOBILE 🚀
+    // =========================================================================
+    function addToCart(id, name, price, image) {
+        $.ajax({
+            url: '/Cart/AddToCart',
+            type: 'POST',
+            data: { id: id, name: name, price: price, image: image },
+            success: function (response) {
+                if (response.success) {
+                    // 1. Nhảy số lượng ở vòng tròn giỏ hàng cũ trên PC
+                    if ($('#cart-count').length > 0) {
                         $('#cart-count').text(response.totalItems);
-                        $('.cart-icon').addClass('fa-bounce text-warning');
-                        setTimeout(function() { $('.cart-icon').removeClass('fa-bounce text-warning'); }, 800);
                     }
-                }
-            });
-        }
 
-        $(document).on('click', '.js-quick-add', function (e) {
-            e.preventDefault(); e.stopPropagation();
-            var $btn = $(this);
-            addToCart($btn.data('id'), $btn.data('name'), $btn.data('price'), $btn.data('img'));
-            var originalIcon = $btn.html();
-            $btn.addClass('success').html('<i class="fa-solid fa-check"></i>');
-            setTimeout(function() { $btn.removeClass('success').html(originalIcon); }, 1000);
+                    // === 🔴 ĐOẠN ÉP ĐỒNG BỘ MỚI: Bắt nút giỏ hàng nổi Mobile góc phải phải nhảy số ngay lập tức ===
+                    if ($('#cart-count-badge').length > 0) {
+                        $('#cart-count-badge').text(response.totalItems);
+                    }
+
+                    // Hiệu ứng nhún nhảy icon giỏ hàng PC của fen
+                    $('.cart-icon').addClass('fa-bounce text-warning');
+                    setTimeout(function() { $('.cart-icon').removeClass('fa-bounce text-warning'); }, 800);
+
+                    // Kích hoạt bật modal thông báo trắng bo góc "Thành công!" (nếu trang đó có khai báo modal này)
+                    if ($('#successCartModal').length > 0) {
+                        var modalElement = document.getElementById('successCartModal');
+                        var myModal = new bootstrap.Modal(modalElement);
+                        myModal.show();
+                        setTimeout(function () { myModal.hide(); }, 600);
+                    }
+
+                } else {
+                    alert("Có lỗi xảy ra khi thêm vào giỏ hàng.");
+                }
+            },
+            error: function () {
+                alert("Không thể kết nối đến máy chủ.");
+            }
         });
-    </script>
+    }
+
+    // === 🔴 TẠO HÀM ĐẠI DIỆN ĐỂ TRANG CHỦ HOẶC CÁC TRANG KHÁC GỌI MÀ KHÔNG BỊ LỖI CHƯA ĐỔI TÊN HÀM ===
+    function addToCartTastyDash(id, name, price, image) {
+        addToCart(id, name, price, image);
+    }
+
+    $(document).on('click', '.js-quick-add', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var $btn = $(this);
+        addToCart($btn.data('id'), $btn.data('name'), $btn.data('price'), $btn.data('img'));
+        var originalIcon = $btn.html();
+        $btn.addClass('success').html('<i class="fa-solid fa-check"></i>');
+        setTimeout(function() { $btn.removeClass('success').html(originalIcon); }, 1000);
+    });
+</script>
 </body>
 </html>

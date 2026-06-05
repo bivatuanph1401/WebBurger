@@ -219,3 +219,7 @@ C:\Anhtuan\New folder\hamburger\hamburger\obj\Debug\net10.0\refint\hamburger.dll
 C:\Anhtuan\New folder\hamburger\hamburger\obj\Debug\net10.0\hamburger.pdb
 C:\Anhtuan\New folder\hamburger\hamburger\obj\Debug\net10.0\hamburger.genruntimeconfig.cache
 C:\Anhtuan\New folder\hamburger\hamburger\obj\Debug\net10.0\ref\hamburger.dll
+C:\Anhtuan\New folder\hamburger\hamburger\obj\Debug\net10.0\hamburger.sourcelink.json
+C:\Anhtuan\New folder\hamburger\hamburger\bin\Debug\net10.0\BouncyCastle.Cryptography.dll
+C:\Anhtuan\New folder\hamburger\hamburger\bin\Debug\net10.0\MailKit.dll
+C:\Anhtuan\New folder\hamburger\hamburger\bin\Debug\net10.0\MimeKit.dll

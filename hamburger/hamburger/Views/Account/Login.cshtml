@@ -3,6 +3,13 @@
     ViewData["Title"] = "Đăng nhập";
 }
 
+<style>
+    .input-custom { border-radius: 12px; border: 1px solid #dee2e6; padding: 10px 15px; transition: all 0.3s; }
+    .input-custom:focus { border-color: #ffc107; box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25); }
+    .forgot-link { font-size: 0.8rem; transition: 0.3s; }
+    .forgot-link:hover { color: #ffc107 !important; text-decoration: underline !important; }
+</style>
+
 <div class="container py-5 mt-5">
     <div class="row justify-content-center">
         <div class="col-md-5">
@@ -20,13 +27,34 @@
                 <form asp-action="Login" method="post">
                     <div class="mb-3">
                         <label class="small fw-bold mb-1">EMAIL</label>
-                        <input type="email" name="email" class="form-control input-custom" placeholder="Nhập email của bạn" required>
+                        @* Thêm value="@ViewBag.Email" vào đây *@
+                        <input type="email" name="email" value="@ViewBag.Email" class="form-control input-custom" placeholder="Nhập email của bạn" required>
                     </div>
-                    <div class="mb-4">
+                    
+                    <div class="mb-2">
                         <label class="small fw-bold mb-1">MẬT KHẨU</label>
-                        <input type="password" name="password" class="form-control input-custom" placeholder="********" required>
+                        @* Bọc input vào thẻ position-relative để con mắt nằm gọn bên trong *@
+                        <div class="position-relative">
+                            @* Ô mật khẩu tuyệt đối KHÔNG để value để trình duyệt tự xóa trống *@
+                            <input type="password" id="passwordInput" name="password" class="form-control input-custom pe-5" placeholder="********" required>
+        
+                            @* Thêm icon con mắt đặt ở góc phải *@
+                            <span onclick="togglePasswordVisibility()" class="position-absolute top-50 end-0 translate-middle-y me-3" style="cursor: pointer; z-index: 10;">
+                                <i id="eyeIcon" class="fa-solid fa-eye text-muted"></i>
+                            </span>
+                        </div>
                     </div>
-                    <button type="submit" class="btn btn-warning w-100 fw-bold py-2 shadow-sm" style="border-radius: 12px;">ĐĂNG NHẬP NGAY</button>
+
+                    @* PHẦN THÊM MỚI: QUÊN MẬT KHẨU *@
+                    <div class="text-end mb-4">
+                        <a asp-action="ForgotPassword" class="forgot-link text-muted text-decoration-none fw-bold">
+                            Quên mật khẩu?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 fw-bold py-2 shadow-sm" style="border-radius: 12px;">
+                        ĐĂNG NHẬP NGAY
+                    </button>
                 </form>
                 
                 <p class="text-center mt-4 mb-0 small">
@@ -36,3 +64,24 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        function togglePasswordVisibility() {
+            var passwordField = document.getElementById("passwordInput");
+            var eyeIcon = document.getElementById("eyeIcon");
+
+            if (passwordField.type === "password") {
+                passwordField.type = "text"; // Hiện mật khẩu
+                // Đổi thành icon mắt gạch chéo
+                eyeIcon.classList.remove("fa-eye");
+                eyeIcon.classList.add("fa-eye-slash");
+            } else {
+                passwordField.type = "password"; // Ẩn mật khẩu
+                // Đổi lại thành icon mắt thường
+                eyeIcon.classList.remove("fa-eye-slash");
+                eyeIcon.classList.add("fa-eye");
+            }
+        }
+    </script>
+}

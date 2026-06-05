@@ -10,6 +10,11 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // 2. ĐĂNG KÝ CONTROLLERS VỚI VIEWS
 builder.Services.AddControllersWithViews();
 
+// Thêm dòng này vào
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddHttpClient();
+
 // 3. CẤU HÌNH COOKIE AUTHENTICATION (Để [Authorize] hoạt động)
 builder.Services.AddAuthentication("CookieAuth")
     .AddCookie("CookieAuth", config =>

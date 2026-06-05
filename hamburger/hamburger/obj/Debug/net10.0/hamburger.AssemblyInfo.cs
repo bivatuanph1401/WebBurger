@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("hamburger")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3538a01ea971933740bb625ef69887f5875b0704")]
 [assembly: System.Reflection.AssemblyProductAttribute("hamburger")]
 [assembly: System.Reflection.AssemblyTitleAttribute("hamburger")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

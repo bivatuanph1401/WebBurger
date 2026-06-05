@@ -1,0 +1,144 @@
+﻿@{
+    ViewData["Title"] = "Trợ lý ảo CHOMPY AI";
+}
+
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-dark border-secondary text-white shadow" style="border-radius: 20px; height: 550px;">
+                <div class="card-header border-secondary d-flex align-middle justify-content-between style="background-color: #ffc107;">
+                    <h5 class="m-0 fw-bold text-dark py-1">
+                        <i class="fa-solid fa-robot me-2"></i>CHOMPY AI ASSISTANT
+                    </h5>
+                    <span class="badge bg-success py-2 rounded-pill">Online</span>
+                </div>
+                
+                <div class="card-body p-3 overflow-auto d-flex flex-column" id="chatBody" style="font-size: 0.95rem;">
+                    <div class="align-self-start bg-secondary p-2 px-3 rounded-3 mb-2" style="max-width: 80%; border-bottom-left-radius: 0px !important;">
+                        Chào fen! Em là trợ lý ảo CHOMPY. Fen đang thèm Burger gì, cứ nói em tư vấn, gợi ý món cho nha! 🍔
+                    </div>
+                </div>
+
+                <div class="card-footer border-secondary p-2 bg-transparent">
+                    <div class="input-group">
+                        <input type="text" id="userInput" class="form-control bg-dark border-secondary text-white rounded-pill px-3" placeholder="Nhập tin nhắn với AI..." autocomplete="off">
+                        <button class="btn btn-warning text-white rounded-pill px-4 ms-2 fw-bold" id="btnSend">GỬI</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Sự kiện bấm nút Gửi hoặc gõ phím Enter
+            $('#btnSend').click(sendMessage);
+            $('#userInput').keypress(function (e) {
+                if (e.which == 11) { sendMessage(); }
+            });
+
+            function sendMessage() {
+                var message = $('#userInput').val().trim();
+                if (message === '') return;
+
+                // 1. Hiển thị tin nhắn của Khách hàng lên màn hình chat (Lệch phải)
+                $('#chatBody').append(`
+                    <div class="align-self-end bg-primary text-white p-2 px-3 rounded-3 mb-2 text-end" style="max-width: 80%; border-bottom-right-radius: 0px !important;">
+                        ${message}
+                    </div>
+                `);
+                $('#userInput').val(''); // Reset ô nhập liệu
+                scrollChat();
+
+                // Hiển thị trạng thái AI đang gõ chữ
+                var loadingId = 'loading-' + Date.now();
+                $('#chatBody').append(`
+                    <div id="${loadingId}" class="align-self-start bg-secondary p-2 px-3 rounded-3 mb-2" style="max-width: 80%; border-bottom-left-radius: 0px !important;">
+                        <span class="spinner-border spinner-border-sm text-warning" role="status"></span> Đang suy nghĩ...
+                    </div>
+                `);
+                scrollChat();
+
+                // 2. Bắn yêu cầu Ajax gửi ngầm dữ liệu lên Backend xử lý với Gemini
+                $.ajax({
+                    url: '/Ai/ChatWithAI',
+                    type: 'POST',
+                    data: { userMessage: message },
+                    success: function (response) {
+                        $('#' + loadingId).remove(); // Xóa icon loading đi
+
+                        if (response.success) {
+                            var rawReply = response.reply;
+                            
+                            // Dùng Regex bóc tách chuỗi [RECOMMEND: X] ẩn mà Gemini gửi kèm về
+                            var recommendRegex = /\[RECOMMEND:\s*([\d\s*,\s*]+)\]/g;
+                            var match = recommendRegex.exec(rawReply);
+                            var cleanReply = rawReply.replace(recommendRegex, ''); // Xóa mã ẩn đi cho chữ sạch đẹp
+
+                            // Hiển thị tin nhắn chữ của AI lên màn hình
+                            $('#chatBody').append(`
+                                <div class="align-self-start bg-secondary p-2 px-3 rounded-3 mb-2" style="max-width: 80%; border-bottom-left-radius: 0px !important;">
+                                    ${cleanReply}
+                                </div>
+                            `);
+                            scrollChat();
+
+                            // 3. Nếu có chứa mã gợi ý món ăn -> Tiếp tục gọi Ajax lấy giao diện Card sản phẩm
+                            if (match && match[1]) {
+                                var productIds = match[1].trim();
+                                $.ajax({
+                                    url: '/Ai/GetRecommendedProductsHtml',
+                                    type: 'GET',
+                                    data: { ids: productIds },
+                                    success: function (htmlCard) {
+                                        // Dán thẳng cái Card món ăn và nút "Thêm giỏ" vào dưới tin nhắn chat
+                                        $('#chatBody').append(htmlCard);
+                                        scrollChat();
+                                    }
+                                });
+                            }
+                        } else {
+                            alertError(loadingId, response.reply);
+                        }
+                    },
+                    error: function () {
+                        $('#' + loadingId).remove();
+                        alertError(loadingId, "Lỗi kết nối hệ thống AI.");
+                    }
+                });
+            }
+
+            function scrollChat() {
+                $('#chatBody').scrollTop($('#chatBody')[0].scrollHeight);
+            }
+
+            function alertError(id, msg) {
+                $('#chatBody').append(`<div class="align-self-start bg-danger text-white p-2 px-3 rounded-3 mb-2">${msg}</div>`);
+                scrollChat();
+            }
+
+            // 4. XỬ LÝ SỰ KIỆN CLICK NÚT "THÊM GIỎ" TRONG KHUNG CHAT
+            $(document).on('click', '.btn-add-to-cart-ai', function () {
+                var productId = $(this).data('id');
+                
+                // Gửi dữ liệu qua hàm xử lý AddToCart thực tế của fen (ở CartController)
+                $.ajax({
+                    url: '/Cart/AddToCart', // 🚨 KIỂM TRA: Đổi lại đúng URL xử lý thêm giỏ hàng của fen
+                    type: 'POST',
+                    data: { id: productId, quantity: 1 },
+                    success: function (res) {
+                        // Hiển thị thông báo SweetAlert2 bắt mắt
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Đã thêm vào giỏ hàng!',
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

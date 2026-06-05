@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using hamburger.Models;
 using hamburger.Data;
+using Microsoft.AspNetCore.Http;
 
 namespace hamburger.Controllers
 {
@@ -103,6 +104,30 @@ namespace hamburger.Controllers
         public IActionResult PrivacyPolicy()
         {
             return View();
+        }
+        public IActionResult ScanTable(int tableNumber)
+        {
+            if (tableNumber > 0)
+            {
+                // Vẫn lưu số bàn vào Session để hệ thống ghi nhớ ngầm
+                HttpContext.Session.SetInt32("TableNumber", tableNumber);
+
+                // Truyền số bàn sang View bằng ViewBag để hiển thị lên màn hình chào mừng
+                ViewBag.TableNumber = tableNumber;
+
+                return View(); // Trả về trang giao diện ScanTable.cshtml riêng biệt
+            }
+
+            // Nếu quét lỗi hoặc không có số bàn thì mới về trang chủ
+            return RedirectToAction("Index", "Home");
+        }
+        public IActionResult CancelTableMode()
+        {
+            // Xóa số bàn trong Session để quay về chế độ đặt ship/mang về thông thường
+            HttpContext.Session.Remove("TableNumber");
+
+            // Đá khách về lại trang thực đơn
+            return RedirectToAction("Menu", "Home");
         }
     }
 }

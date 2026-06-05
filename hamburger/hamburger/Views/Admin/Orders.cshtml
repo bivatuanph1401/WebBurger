@@ -57,7 +57,9 @@
                             </select>
                         </td>
                         <td class="text-end pe-4">
-                            <button class="btn btn-outline-dark btn-sm border-0" title="Xem chi tiết"><i class="fa-solid fa-eye"></i></button>
+                            <button type="button" class="btn btn-outline-dark btn-sm border-0" title="Xem chi tiết" onclick="viewOrderDetail(@item.Id)">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
                         </td>
                     </tr>
                 }
@@ -66,19 +68,78 @@
     </div>
 </div>
 
+<!-- BỘ KHUNG MODAL HIỂN THỊ CHI TIẾT MÓN ĂN ĐÃ ĐẶT -->
+<div class="modal fade" id="orderDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header bg-dark text-white" style="border-top-left-radius: 20px; border-top-right-radius: 20px;">
+                <h5 class="fw-bold m-0"><i class="fa-solid fa-receipt text-warning me-2"></i>CHI TIẾT ĐƠN HÀNG <span id="modalOrderId" class="text-warning"></span></h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle text-center">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-start">Tên Món Ăn</th>
+                                <th>Giá Bán</th>
+                                <th>Số Lượng</th>
+                                <th>Thành Tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderDetailTableBody">
+                            <!-- Dữ liệu món ăn sẽ được JavaScript bơm vào đây -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-end mt-3">
+                    <h5 class="fw-bold">TỔNG TIỀN ĐƠN: <span id="modalTotalAmount" class="text-danger">0đ</span></h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
-        // Xử lý cập nhật trạng thái nhanh bằng Ajax
-        $('.status-select').change(function() {
-            var id = $(this).data('id');
-            var status = $(this).val();
-            
-            $.post('/Admin/UpdateStatus', { id: id, status: status }, function(res) {
-                if(res.success) {
-                    // Hiệu ứng thông báo nhỏ nếu muốn
-                    alert("Đã cập nhật trạng thái đơn hàng #" + id);
-                }
-            });
+        function viewOrderDetail(orderId) {
+        $('#modalOrderId').text('#ORD-' + orderId);
+
+        $.ajax({
+        url: '/Admin/GetOrderDetails',
+        type: 'GET',
+        data: { orderId: orderId },
+        success: function (res) {
+        if (res.success) {
+        let htmlContent = '';
+        let grandTotal = 0;
+
+        res.data.forEach(function (item) {
+        grandTotal += item.total;
+        htmlContent += `
+        <tr>
+        <td class="text-start fw-bold text-dark">${item.burgerName}</td>
+        <td>${item.price.toLocaleString('vi-VN')}đ</td>
+        <td><span class="badge bg-secondary px-2.5 py-1.5 rounded-3">${item.quantity}</span></td>
+        <td><strong class="text-danger">${item.total.toLocaleString('vi-VN')}đ</strong></td>
+        </tr>
+        `;
         });
+
+        $('#orderDetailTableBody').html(htmlContent);
+        $('#modalTotalAmount').text(grandTotal.toLocaleString('vi-VN') + 'đ');
+
+        var myModal = new bootstrap.Modal(document.getElementById('orderDetailModal'));
+        myModal.show();
+        } else {
+        alert(res.message);
+        }
+        },
+        error: function () {
+        alert("Không thể kết nối đến máy chủ.");
+        }
+        });
+        }
     </script>
 }

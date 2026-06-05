@@ -124,4 +124,26 @@ public class AdminController : Controller
 
         return View(latestOrders); // Truyền danh sách đơn hàng vào View
     }
+    [HttpGet]
+    public IActionResult GetOrderDetails(int orderId)
+    {
+        // Bốc danh sách chi tiết đơn hàng, kèm theo thông tin món Burger để lấy tên/ảnh nếu cần
+        var details = _db.OrderDetails
+            .Where(d => d.OrderId == orderId)
+            .Select(d => new
+            {
+                BurgerName = d.Burger.Name, // Đoạn này bốc tên từ bảng Burger qua khóa ngoại
+                Quantity = d.Quantity,
+                Price = d.Price,
+                Total = d.Price * d.Quantity
+            })
+            .ToList();
+
+        if (details == null || details.Count == 0)
+        {
+            return Json(new { success = false, message = "Không tìm thấy chi tiết đơn hàng!" });
+        }
+
+        return Json(new { success = true, data = details });
+    }
 }

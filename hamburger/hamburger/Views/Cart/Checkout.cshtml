@@ -1,156 +1,193 @@
 ﻿@model List<hamburger.Models.CartItem>
 @{
-    ViewData["Title"] = "Thanh toán - Burger Kingdom";
-    decimal subtotal = Model.Sum(x => x.Price * x.Quantity);
+    ViewData["Title"] = "Thanh toán";
 }
 
 <div class="container py-5 mt-5">
-    <div class="row g-4">
-        <div class="col-lg-7">
-            <div class="card border-0 shadow-sm p-4 mb-4" style="border-radius: 20px;">
-                <h4 class="fw-bold mb-4"><i class="fa-solid fa-truck-ramp-box me-2 text-warning"></i>THÔNG TIN GIAO HÀNG</h4>
-                <div class="row g-3">
-                    <div class="col-md-12">
-                        <label class="small fw-bold text-secondary">HỌ VÀ TÊN</label>
-                        <input type="text" id="customerName" class="form-control p-3 bg-light border-0" value="@Context.Session.GetString("UserName")" readonly>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="small fw-bold text-secondary">SỐ ĐIỆN THOẠI</label>
-                        <input type="text" id="orderPhone" class="form-control p-3 bg-light border-0" placeholder="090..." required>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="small fw-bold text-secondary">EMAIL</label>
-                        <input type="email" class="form-control p-3 bg-light border-0" value="@Context.Session.GetString("UserEmail")" readonly>
-                    </div>
-                    <div class="col-12">
-                        <label class="small fw-bold text-secondary">ĐỊA CHỈ CHI TIẾT</label>
-                        <textarea id="orderAddress" class="form-control p-3 bg-light border-0" rows="3" placeholder="Số nhà, tên đường, phường/xã..."></textarea>
+    <form asp-action="PlaceOrder" method="post" id="orderForm">
+        <div class="row justify-content-center">
+            @* Cột trái: Form thông tin tổng hợp *@
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-lg p-4 mb-4" style="border-radius: 20px;">
+                    <h4 class="fw-bold text-warning mb-4"><i class="fa-solid fa-receipt me-2"></i>THÔNG TIN THANH TOÁN</h4>
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger my-3" style="border-radius: 15px; font-weight: bold;">
+                            💥 LỖI THỰC TẾ: @ViewBag.Error
+                        </div>
+                    }
+                    
+                    <div class="row g-3">
+                        @* 1. Họ tên (Đã thêm Auto-fill) *@
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="small fw-bold text-muted mb-1">HỌ TÊN NGƯỜI NHẬN *</label>
+                                <input name="FullName" value="@ViewBag.UserFullName" class="form-control bg-light border-0 py-3 px-4 rounded-pill" placeholder="Ví dụ: Nguyễn Văn A" required>
+                            </div>
+                        </div>
+
+                        @* 2. Số điện thoại (Đã thêm Auto-fill) *@
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="small fw-bold text-muted mb-1">SỐ ĐIỆN THOẠI *</label>
+                                <input name="Phone" value="@ViewBag.UserPhone" class="form-control bg-light border-0 py-3 px-4 rounded-pill" placeholder="Ví dụ: 090xxxxxxx" required>
+                            </div>
+                        </div>
+
+                        @* 3. Địa chỉ (Đã thêm Auto-fill) *@
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label class="small fw-bold text-muted mb-1">ĐỊA CHỈ NHẬN HÀNG *</label>
+                                <input name="Address" value="@ViewBag.UserAddress" class="form-control bg-light border-0 py-3 px-4 rounded-pill" placeholder="Số nhà, tên đường, phường/xã..." required>
+                            </div>
+                        </div>
+
+                        @* 4. Ghi chú *@
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label class="small fw-bold text-muted mb-1">GHI CHÚ (NẾU CÓ)</label>
+                                <input name="Note" value="@ViewBag.UserNote" class="form-control bg-light border-0 py-3 px-4 rounded-pill" placeholder="Ví dụ: Giao giờ hành chính, ít hành...">
+                            </div>
+                        </div>
+
+                        @* 5. Hình thức thanh toán *@
+                        <div class="col-12 mt-4">
+                            <label class="small fw-bold text-muted mb-2">HÌNH THỨC THANH TOÁN *</label>
+                            <div class="d-flex gap-4 p-3 bg-light rounded-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="PaymentMethod" id="cod" value="COD" checked>
+                                    <label class="form-check-label fw-bold" for="cod">Tiền mặt (COD)</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="PaymentMethod" id="banking" value="Banking">
+                                    <label class="form-check-label fw-bold" for="banking">Chuyển khoản (Banking)</label>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="card border-0 shadow-sm p-4" style="border-radius: 20px;">
-                <h4 class="fw-bold mb-4"><i class="fa-solid fa-credit-card me-2 text-warning"></i>HÌNH THỨC THANH TOÁN</h4>
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <input type="radio" name="paymentMethod" value="COD" id="payCOD" class="btn-check" checked>
-                        <label class="btn btn-outline-warning w-100 p-3 fw-bold" for="payCOD">
-                            <i class="fa-solid fa-money-bill-1 me-2"></i> TIỀN MẶT (COD)
-                        </label>
+            @* Cột phải: Tổng tiền & Voucher *@
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-lg p-4 sticky-top" style="border-radius: 20px; top: 100px;">
+                    <h5 class="fw-bold mb-3">TỔNG XÁC NHẬN</h5>
+                    
+                    <div class="input-group mb-3">
+                        <input type="text" id="voucherInput" name="VoucherCode" class="form-control border-end-0 rounded-start-pill ps-3" placeholder="Mã giảm giá">
+                        <button class="btn btn-outline-warning border-start-0 border-end-0 px-2" type="button" data-bs-toggle="modal" data-bs-target="#voucherModal">
+                            <i class="fa-solid fa-ticket"></i>
+                        </button>
+                        <button class="btn btn-warning fw-bold rounded-end-pill px-3" type="button" onclick="applyVoucher()">ÁP DỤNG</button>
                     </div>
-                    <div class="col-md-6">
-                        <input type="radio" name="paymentMethod" value="Banking" id="payBank" class="btn-check">
-                        <label class="btn btn-outline-primary w-100 p-3 fw-bold" for="payBank">
-                            <i class="fa-solid fa-building-columns me-2"></i> CHUYỂN KHOẢN
-                        </label>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Tạm tính:</span>
+                        <span class="fw-bold">@Model.Sum(x => x.Price * x.Quantity).ToString("N0")đ</span>
                     </div>
-                </div>
-                <div id="bankInfo" class="mt-3 p-3 bg-light rounded-3 d-none">
-                    <p class="small text-muted mb-0"><i class="fa-solid fa-circle-info me-1"></i> Quét mã QR hoặc chuyển khoản sau khi nhấn xác nhận đơn hàng.</p>
+                    <div id="discountRow" class="d-flex justify-content-between mb-2" style="display: none !important;">
+                        <span class="text-muted">Giảm giá:</span>
+                        <span class="fw-bold text-success" id="discountValue">-0đ</span>
+                    </div>
+                    <hr class="text-muted opacity-25">
+                    
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="fw-bold fs-5">THÀNH TIỀN:</span>
+                        <span class="fw-bold fs-5 text-danger" id="finalTotal">@Model.Sum(x => x.Price * x.Quantity).ToString("N0")đ</span>
+                    </div>
+
+                    <button type="button" onclick="handleOrderSubmit()" class="btn btn-warning w-100 fw-bold py-3 rounded-pill shadow hover-up">
+                        XÁC NHẬN ĐẶT HÀNG <i class="fa-solid fa-circle-check ms-2"></i>
+                    </button>
+                    
+                    <div class="text-center mt-3">
+                        <a asp-action="Index" class="text-muted small text-decoration-none"><i class="fa-solid fa-arrow-left me-1"></i> Quay lại sửa giỏ hàng</a>
+                    </div>
                 </div>
             </div>
         </div>
+    </form>
+</div>
 
-        <div class="col-lg-5">
-            <div class="card border-0 shadow-lg p-4 bg-dark text-white" style="border-radius: 20px;">
-                <h4 class="fw-bold mb-4 text-warning">TÓM TẮT ĐƠN HÀNG</h4>
-                
-                <div class="order-items mb-4" style="max-height: 200px; overflow-y: auto;">
-                    @foreach (var item in Model)
-                    {
-                        <div class="d-flex justify-content-between mb-2 small">
-                            <span>@item.Quantity x @item.Name</span>
-                            <span>@((item.Price * item.Quantity).ToString("N0")) đ</span>
+@* Modal Voucher giữ nguyên *@
+<div class="modal fade" id="voucherModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow" style="border-radius: 25px;">
+            <div class="modal-header border-0 pb-0 px-4 pt-4">
+                <h5 class="fw-bold m-0"><i class="fa-solid fa-gift text-warning me-2"></i>KHO VOUCHER</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="d-grid gap-3">
+                    <div class="card border-1 p-3 voucher-card" onclick="selectVoucher('BURGER50')" style="cursor: pointer; border-radius: 15px; background: #fffaf0; border: 1px dashed #ffc107;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><h6 class="fw-bold mb-1">BURGER50</h6><p class="small text-muted mb-0">Giảm trực tiếp 50,000đ</p></div>
+                            <span class="badge bg-warning text-dark rounded-pill">Chọn</span>
                         </div>
-                    }
-                </div>
-
-                <hr class="border-secondary">
-
-                <div class="mb-4">
-                    <label class="small fw-bold text-warning mb-2">MÃ GIẢM GIÁ</label>
-                    <div class="input-group">
-                        <input type="text" id="voucherCode" class="form-control border-0" placeholder="Dán mã vào đây...">
-                        <button class="btn btn-warning fw-bold" type="button" onclick="checkVoucher()">ÁP DỤNG</button>
                     </div>
-                    <div id="voucherMessage" class="small mt-2"></div>
+                    <div class="card border-1 p-3 voucher-card" onclick="selectVoucher('NEWKING20')" style="cursor: pointer; border-radius: 15px; border: 1px dashed #dee2e6;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div><h6 class="fw-bold mb-1">NEWKING20</h6><p class="small text-muted mb-0">Giảm 20% tổng đơn</p></div>
+                            <span class="badge bg-dark rounded-pill text-white">Chọn</span>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="d-flex justify-content-between mb-2 text-secondary">
-                    <span>Tạm tính:</span>
-                    <span>@subtotal.ToString("N0") đ</span>
-                </div>
-                <div class="d-flex justify-content-between mb-2">
-                    <span class="text-secondary">Giảm giá:</span>
-                    <span id="discountAmount" class="text-success fw-bold">0 đ</span>
-                </div>
-                
-                <hr class="border-secondary">
-                
-                <div class="d-flex justify-content-between mb-4">
-                    <span class="fs-5 fw-bold">TỔNG CỘNG:</span>
-                    <span id="finalTotal" class="fs-5 fw-bold text-warning">@subtotal.ToString("N0") đ</span>
-                </div>
-
-                <button class="btn btn-warning w-100 py-3 fw-bold shadow mt-2" style="border-radius: 15px;" onclick="confirmOrder()">
-                    XÁC NHẬN ĐẶT HÀNG
-                </button>
             </div>
         </div>
     </div>
 </div>
 
-@section Scripts {
-    <script>
-        // Hiệu ứng hiện thông báo khi chọn Banking
-        $('input[name="paymentMethod"]').change(function() {
-            if ($(this).val() === 'Banking') {
-                $('#bankInfo').removeClass('d-none');
-            } else {
-                $('#bankInfo').addClass('d-none');
-            }
-        });
+<style>
+    .form-control:focus { background-color: #fff !important; border: 1px solid #ffc107 !important; box-shadow: none; }
+    .hover-up { transition: all 0.3s ease; }
+    .hover-up:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3) !important; }
+    .rounded-4 { border-radius: 1rem !important; }
+    .voucher-card { transition: 0.2s; }
+    .voucher-card:hover { transform: scale(1.02); background-color: #fff !important; }
+    .form-check-input:checked { background-color: #ffc107; border-color: #ffc107; }
+</style>
 
-        function checkVoucher() {
-            var code = $('#voucherCode').val();
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function selectVoucher(code) {
+            document.getElementById('voucherInput').value = code;
+            bootstrap.Modal.getInstance(document.getElementById('voucherModal')).hide();
+            applyVoucher();
+        }
+
+        function applyVoucher() {
+            var code = $('#voucherInput').val();
+            if (!code) return;
             $.post('/Cart/ApplyVoucher', { code: code }, function (res) {
                 if (res.success) {
-                    $('#voucherMessage').html('<span class="text-success fw-bold">' + res.message + '</span>');
-                    $('#discountAmount').text('- ' + res.discount + ' đ');
-                    $('#finalTotal').text(res.finalTotal + ' đ');
-                } else {
-                    $('#voucherMessage').html('<span class="text-danger">' + res.message + '</span>');
+                    $('#discountRow').attr('style', 'display: flex !important');
+                    $('#discountValue').text('-' + res.discount + 'đ');
+                    $('#finalTotal').text(res.finalTotal + 'đ');
                 }
             });
         }
 
-        function confirmOrder() {
-            var address = $('#orderAddress').val();
-            var phone = $('#orderPhone').val();
-            var paymentMethod = $('input[name="paymentMethod"]:checked').val(); // Lấy giá trị COD hoặc Banking
-    
-            var finalTotalStr = $('#finalTotal').text().replace(/[^0-9]/g, '');
-            var finalTotal = parseFloat(finalTotalStr);
+        function handleOrderSubmit() {
+            var form = document.getElementById('orderForm');
 
-            if (!address || !phone) {
-                alert("Vui lòng nhập đầy đủ Số điện thoại và Địa chỉ giao hàng!");
+            if (!form.checkValidity()) {
+                form.reportValidity();
                 return;
             }
 
-            // Gửi toàn bộ dữ liệu (bao gồm cả PaymentMethod) về CartController
-            $.post('/Cart/ProcessCheckout', {
-                address: address,
-                phone: phone,
-                finalTotal: finalTotal,
-                paymentMethod: paymentMethod
-            }, function (res) {
-                if (res.success) {
-                    alert("Cảm ơn bạn! Đơn hàng (" + paymentMethod + ") đã được ghi nhận thành công.");
-                    window.location.href = '/Order/MyOrders';
-                } else {
-                    alert("Lỗi: " + res.message);
+            Swal.fire({
+                title: 'Đang xử lý đơn hàng...',
+                text: 'Hệ thống đang khởi tạo đơn hàng cho bạn',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
                 }
             });
+
+            setTimeout(function () {
+                form.submit();
+            }, 1200);
         }
     </script>
 }

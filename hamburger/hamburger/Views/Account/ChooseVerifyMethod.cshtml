@@ -1,0 +1,85 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    ViewData["Title"] = "Chọn phương thức xác thực";
+    
+    // Lấy thông tin từ Session để hiển thị thông minh
+    var pendingEmail = HttpContextAccessor.HttpContext.Session.GetString("PendingEmail");
+    var isQuickLogin = HttpContextAccessor.HttpContext.Session.GetString("IsQuickLogin") == "true";
+}
+
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-lg p-4 text-center" style="border-radius: 20px;">
+                <div class="mb-4">
+                    @* Đổi icon theo trạng thái *@
+                    @if (isQuickLogin)
+                    {
+                        <i class="fa-solid fa-user-check text-primary" style="font-size: 60px;"></i>
+                        <h4 class="fw-bold mt-3 text-primary">CHÀO MỪNG QUAY LẠI</h4>
+                        <p class="text-muted small">SĐT này đã có tài khoản. Chọn nơi nhận mã để vào ngay!</p>
+                    }
+                    else
+                    {
+                        <i class="fa-solid fa-shield-halved text-warning" style="font-size: 60px;"></i>
+                        <h4 class="fw-bold mt-3">XÁC MINH TÀI KHOẢN</h4>
+                        <p class="text-muted small">Mã OTP sẽ được gửi để bảo mật tài khoản của bạn</p>
+                    }
+                </div>
+
+                @* Hiển thị thông báo lỗi từ TempData nếu gửi mail thất bại *@
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger py-2 small mb-3 shadow-sm">
+                        <i class="fa-solid fa-circle-exclamation me-1"></i> @TempData["Error"]
+                    </div>
+                }
+
+                <form asp-action="SendVerifyOTP" method="post">
+                    <div class="d-grid gap-3">
+                        @* Nút Email - Tự đổi màu nếu là Quick Login *@
+                        <button type="submit" name="method" value="Email" 
+                                class="btn @(isQuickLogin ? "btn-outline-primary" : "btn-outline-warning") fw-bold py-3 rounded-pill shadow-sm btn-select">
+                            <div class="d-flex justify-content-between align-items-center px-3">
+                                <span><i class="fa-solid fa-envelope me-2"></i> QUA GMAIL</span>
+                                <span class="small opacity-50" style="font-size: 10px;">@pendingEmail</span>
+                            </div>
+                        </button>
+                        
+                        @* Nút Số điện thoại *@
+                        <button type="submit" name="method" value="Phone" class="btn btn-outline-dark fw-bold py-3 rounded-pill shadow-sm btn-select">
+                            <div class="d-flex justify-content-between align-items-center px-3">
+                                <span><i class="fa-solid fa-mobile-screen-button me-2"></i> QUA SỐ ĐIỆN THOẠI</span>
+                                <i class="fa-solid fa-chevron-right small opacity-50"></i>
+                            </div>
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-4">
+                    <a asp-action="Login" class="text-muted small text-decoration-none">
+                        <i class="fa-solid fa-arrow-left me-1"></i> Quay lại đăng nhập
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-select {
+        transition: all 0.3s ease;
+        border-width: 2px;
+    }
+
+    .btn-select:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
+    }
+    
+    /* Đảm bảo chữ trắng khi hover vào nút */
+    .btn-outline-warning:hover { color: #fff !important; background-color: #ffc107; }
+    .btn-outline-primary:hover { color: #fff !important; background-color: #0d6efd; }
+    .btn-outline-dark:hover { color: #fff !important; }
+</style>

@@ -1,0 +1,86 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    ViewData["Title"] = "Xác thực tài khoản";
+    
+    // Lấy thông tin từ Session để hiển thị thông minh
+    var pendingEmail = HttpContextAccessor.HttpContext.Session.GetString("PendingEmail");
+    var isQuickLogin = HttpContextAccessor.HttpContext.Session.GetString("IsQuickLogin") == "true";
+    var verifyOTP = HttpContextAccessor.HttpContext.Session.GetString("VerifyOTP"); // Chỉ dùng để debug nếu cần
+}
+
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-lg p-4 text-center" style="border-radius: 20px;">
+                <div class="mb-4">
+                    @* Đổi icon tùy theo trạng thái *@
+                    @if (isQuickLogin)
+                    {
+                        <i class="fa-solid fa-user-shield text-primary" style="font-size: 50px;"></i>
+                        <h4 class="fw-bold mt-3 text-uppercase text-primary">Đăng nhập nhanh</h4>
+                    }
+                    else
+                    {
+                        <i class="fa-solid fa-envelope-circle-check text-warning" style="font-size: 50px;"></i>
+                        <h4 class="fw-bold mt-3 text-uppercase text-warning">Xác thực tài khoản</h4>
+                    }
+                    
+                    <p class="small text-muted">
+                        @if (TempData["Success"] != null && TempData["Success"].ToString().Contains("SĐT"))
+                        {
+                            <span>Mã OTP đã được gửi đến Số điện thoại của bạn.</span>
+                        }
+                        else
+                        {
+                            <span>Mã OTP đã được gửi đến địa chỉ:</span><br />
+                            <span class="fw-bold text-dark">@pendingEmail</span>
+                        }
+                    </p>
+                </div>
+
+                @* Hiển thị thông báo thành công hoặc lỗi *@
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success py-2 small shadow-sm">
+                        <i class="fa-solid fa-check-circle me-1"></i> @TempData["Success"]
+                    </div>
+                }
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger py-2 small shadow-sm">
+                        <i class="fa-solid fa-triangle-exclamation me-1"></i> @ViewBag.Error
+                    </div>
+                }
+
+                <form asp-action="ConfirmAccount" method="post">
+                    <div class="mb-4">
+                        <input type="text" name="otp" 
+                               class="form-control text-center fs-2 fw-bold rounded-pill border-2" 
+                               placeholder="000000" 
+                               maxlength="6" 
+                               required 
+                               style="letter-spacing: 8px; border-color: @(isQuickLogin ? "#0d6efd" : "#ffc107");">
+                    </div>
+                    
+                    <button type="submit" class="btn @(isQuickLogin ? "btn-primary" : "btn-warning") w-100 fw-bold py-3 rounded-pill shadow-sm text-white">
+                        @(isQuickLogin ? "XÁC NHẬN ĐĂNG NHẬP" : "XÁC NHẬN KÍCH HOẠT")
+                    </button>
+                </form>
+
+                <div class="mt-4">
+                    <p class="small text-muted mb-0">Bạn muốn đổi phương thức khác?</p>
+                    <a asp-action="ChooseVerifyMethod" class="text-info fw-bold text-decoration-none small">Quay lại chọn Gmail/SĐT</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background-color: #f8f9fa; }
+    .btn-warning:hover { background-color: #e6ac00; transform: translateY(-2px); transition: 0.3s; }
+    .btn-primary:hover { background-color: #0b5ed7; transform: translateY(-2px); transition: 0.3s; }
+    input:focus { border-color: #ffc107 !important; box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25) !important; }
+</style>

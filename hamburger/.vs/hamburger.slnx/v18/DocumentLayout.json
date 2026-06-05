@@ -3,16 +3,140 @@
   "WorkspaceRootPath": "C:\\Anhtuan\\New folder\\hamburger\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\controllers\\aicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\controllers\\aicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\ai\\chat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\ai\\chat.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\cart\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\cart\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\cart\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\cart\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\order\\myorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\order\\myorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\admin\\orders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\admin\\orders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\migrations\\20260330142910_addorderstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\migrations\\20260330142910_addorderstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\scantable.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\scantable.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\menu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\menu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\cart\\paymentinstruction.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\cart\\paymentinstruction.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\orderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\orderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\privacypolicy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\privacypolicy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\account\\chooseverifymethod.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\account\\chooseverifymethod.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\account\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\account\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\account\\verifyotp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\account\\verifyotp.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\burger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\burger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\account\\confirmaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\account\\confirmaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -27,72 +151,20 @@
       "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\admin\\manageburgers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\admin\\manageburgers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\burger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\burger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\admin\\orders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\admin\\orders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\admin\\revenue.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\admin\\revenue.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\order\\myorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\order\\myorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\cart\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\cart\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\orderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\orderdetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\privacypolicy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\privacypolicy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\menuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\menuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -101,38 +173,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\offers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\offers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\menu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\menu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
@@ -157,10 +197,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\migrations\\20260326075313_finaldatabaseupdate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\migrations\\20260326075313_finaldatabaseupdate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\migrations\\20260330142910_addorderstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|solutionrelative:hamburger\\migrations\\20260330142910_addorderstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{09AB635A-AF68-45C6-7090-0A498C700606}|hamburger\\hamburger.csproj|c:\\anhtuan\\new folder\\hamburger\\hamburger\\migrations\\20260412161135_addorderandorderdetailv2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -194,80 +230,106 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "User.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\User.cs",
-              "RelativeDocumentMoniker": "hamburger\\Models\\User.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\User.cs",
-              "RelativeToolTip": "hamburger\\Models\\User.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABEAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-27T09:29:49.733Z",
+              "DocumentIndex": 1,
+              "Title": "Chat.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Ai\\Chat.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Ai\\Chat.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Ai\\Chat.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Ai\\Chat.cshtml",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAwwI8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-05T13:08:56.096Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-26T05:44:02.639Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "AdminController.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\AdminController.cs",
-              "RelativeDocumentMoniker": "hamburger\\Controllers\\AdminController.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\AdminController.cs",
-              "RelativeToolTip": "hamburger\\Controllers\\AdminController.cs",
-              "ViewState": "AgIAAG8AAAAAAAAAAAAswH0AAAAFAAAAAAAAAA==",
+              "Title": "AiController.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\AiController.cs",
+              "RelativeDocumentMoniker": "hamburger\\Controllers\\AiController.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\AiController.cs",
+              "RelativeToolTip": "hamburger\\Controllers\\AiController.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAQwCYAAABfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-12T16:30:20.72Z",
+              "WhenOpened": "2026-06-05T13:08:02.485Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Dashboard.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Dashboard.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Admin\\Dashboard.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Dashboard.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Admin\\Dashboard.cshtml",
-              "ViewState": "AgIAADgAAAAAAAAAAAAswEwAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-12T16:31:42.477Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "hamburger\\Controllers\\AccountController.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "hamburger\\Controllers\\AccountController.cs",
-              "ViewState": "AgIAAHgAAAAAAAAAAAAswIwAAAABAAAAAAAAAA==",
+              "DocumentIndex": 9,
+              "Title": "20260330142910_AddOrdersTable.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260330142910_AddOrdersTable.cs",
+              "RelativeDocumentMoniker": "hamburger\\Migrations\\20260330142910_AddOrdersTable.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260330142910_AddOrdersTable.cs",
+              "RelativeToolTip": "hamburger\\Migrations\\20260330142910_AddOrdersTable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-27T09:33:44.072Z",
+              "WhenOpened": "2026-03-30T14:29:10.808Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Orders.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Orders.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Admin\\Orders.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Orders.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Admin\\Orders.cshtml",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAswJAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-13T06:45:11.655Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MyOrders.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Order\\MyOrders.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Order\\MyOrders.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Order\\MyOrders.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Order\\MyOrders.cshtml",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAwwIEAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-30T07:36:16.659Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "Profile.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Profile.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Account\\Profile.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Profile.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Account\\Profile.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEAAAAASAAAAAAAAAA==",
+              "Title": "Checkout.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Cart\\Checkout.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Cart\\Checkout.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Cart\\Checkout.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Cart\\Checkout.cshtml",
+              "ViewState": "AgIAAJEAAAAAAAAAAAAcwBIAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-27T09:46:17.298Z",
+              "WhenOpened": "2026-03-29T08:22:47.576Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "OrderSuccess.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Cart\\OrderSuccess.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Cart\\OrderSuccess.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Cart\\OrderSuccess.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Cart\\OrderSuccess.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACYAAABxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-01T01:27:51.989Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "hamburger\\Controllers\\OrderController.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "hamburger\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwBAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T07:35:29.421Z",
               "EditorCaption": ""
             },
             {
@@ -278,112 +340,48 @@
               "RelativeDocumentMoniker": "hamburger\\Program.cs",
               "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Program.cs",
               "RelativeToolTip": "hamburger\\Program.cs",
-              "ViewState": "AgIAACMAAAAAAAAAAAAswDcAAAAKAAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAA8AAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-26T05:40:49.103Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "ApplicationDbContext.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Data\\ApplicationDbContext.cs",
-              "RelativeDocumentMoniker": "hamburger\\Data\\ApplicationDbContext.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Data\\ApplicationDbContext.cs",
-              "RelativeToolTip": "hamburger\\Data\\ApplicationDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAXAAAAAAAAAA==",
+              "DocumentIndex": 5,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "hamburger\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "hamburger\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAHYBAAAAAAAAAAAswIIBAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T05:39:23.93Z",
+              "WhenOpened": "2026-03-27T09:33:44.072Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "CartItem.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\CartItem.cs",
-              "RelativeDocumentMoniker": "hamburger\\Models\\CartItem.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\CartItem.cs",
-              "RelativeToolTip": "hamburger\\Models\\CartItem.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T15:14:42.946Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "ManageBurgers.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\ManageBurgers.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Admin\\ManageBurgers.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\ManageBurgers.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Admin\\ManageBurgers.cshtml",
-              "ViewState": "AgIAAEkAAAAAAAAAAAAcwFMAAABIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-13T06:54:52.262Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "MyOrders.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Order\\MyOrders.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Order\\MyOrders.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Order\\MyOrders.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Order\\MyOrders.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-30T07:36:16.659Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Orders.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Orders.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Admin\\Orders.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Orders.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Admin\\Orders.cshtml",
-              "ViewState": "AgIAAD8AAAAAAAAAAAAswFMAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-13T06:45:11.655Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Burger.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Burger.cs",
-              "RelativeDocumentMoniker": "hamburger\\Models\\Burger.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Burger.cs",
-              "RelativeToolTip": "hamburger\\Models\\Burger.cs",
-              "ViewState": "AgIAABQAAAAAAAAAAAAAwCIAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T05:36:25.361Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "Checkout.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Cart\\Checkout.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Cart\\Checkout.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Cart\\Checkout.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Cart\\Checkout.cshtml",
-              "ViewState": "AgIAAH4AAAAAAAAAAADwv5sAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-29T08:22:47.576Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 10,
-              "Title": "Revenue.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Revenue.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Admin\\Revenue.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Revenue.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Admin\\Revenue.cshtml",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAADAAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-13T06:39:13.873Z",
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "hamburger\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "hamburger\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJMAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T16:30:20.72Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ScanTable.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\ScanTable.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Home\\ScanTable.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\ScanTable.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Home\\ScanTable.cshtml",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAlwFkAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-02T03:18:10.492Z"
             },
             {
               "$type": "Document",
@@ -393,207 +391,99 @@
               "RelativeDocumentMoniker": "hamburger\\Controllers\\CartController.cs",
               "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\CartController.cs",
               "RelativeToolTip": "hamburger\\Controllers\\CartController.cs",
-              "ViewState": "AgIAAOIAAAAAAAAAAAAswPYAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAGwBAAAAAAAAAAAwwIMBAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-26T15:38:24.791Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Order.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Order.cs",
-              "RelativeDocumentMoniker": "hamburger\\Models\\Order.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Order.cs",
-              "RelativeToolTip": "hamburger\\Models\\Order.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T13:28:19.804Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 16,
-              "Title": "OrderController.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\OrderController.cs",
-              "RelativeDocumentMoniker": "hamburger\\Controllers\\OrderController.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\OrderController.cs",
-              "RelativeToolTip": "hamburger\\Controllers\\OrderController.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAtwB0AAAA2AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T07:35:29.421Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Login.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Login.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Account\\Login.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Login.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Account\\Login.cshtml",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAABYAAABpAAAAAAAAAA==",
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAACEBAAAAAAAAAAAwwDcBAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-27T09:35:34.66Z"
+              "WhenOpened": "2026-03-26T05:44:02.639Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
-              "Title": "20260412161135_AddOrderAndOrderDetailV2.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260412161135_AddOrderAndOrderDetailV2.cs",
-              "RelativeDocumentMoniker": "hamburger\\Migrations\\20260412161135_AddOrderAndOrderDetailV2.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260412161135_AddOrderAndOrderDetailV2.cs",
-              "RelativeToolTip": "hamburger\\Migrations\\20260412161135_AddOrderAndOrderDetailV2.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-12T16:11:35.79Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 41,
-              "Title": "20260412160604_AddOrderFields.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260412160604_AddOrderFields.cs",
-              "RelativeDocumentMoniker": "hamburger\\Migrations\\20260412160604_AddOrderFields.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260412160604_AddOrderFields.cs",
-              "RelativeToolTip": "hamburger\\Migrations\\20260412160604_AddOrderFields.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBsAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-12T16:06:04.462Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "OrderDetail.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\OrderDetail.cs",
-              "RelativeDocumentMoniker": "hamburger\\Models\\OrderDetail.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\OrderDetail.cs",
-              "RelativeToolTip": "hamburger\\Models\\OrderDetail.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAAQwBkAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-12T15:53:27.593Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "Register.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Register.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Account\\Register.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Register.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Account\\Register.cshtml",
-              "ViewState": "AgIAAFoAAAAAAAAAAAAcwHAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-27T09:36:05.989Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "MenuViewModel.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\MenuViewModel.cs",
-              "RelativeDocumentMoniker": "hamburger\\Models\\MenuViewModel.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\MenuViewModel.cs",
-              "RelativeToolTip": "hamburger\\Models\\MenuViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAABKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T14:23:04.862Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "HomeViewModel.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\HomeViewModel.cs",
-              "RelativeDocumentMoniker": "hamburger\\Models\\HomeViewModel.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\HomeViewModel.cs",
-              "RelativeToolTip": "hamburger\\Models\\HomeViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-29T19:08:17.782Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "PrivacyPolicy.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\PrivacyPolicy.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Home\\PrivacyPolicy.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\PrivacyPolicy.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Home\\PrivacyPolicy.cshtml",
-              "ViewState": "AgIAAEsAAAAAAAAAAAAcwFYAAAAwAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-29T08:29:42.956Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "ErrorViewModel.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\ErrorViewModel.cs",
-              "RelativeDocumentMoniker": "hamburger\\Models\\ErrorViewModel.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\ErrorViewModel.cs",
-              "RelativeToolTip": "hamburger\\Models\\ErrorViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-31T08:34:28.375Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "hamburger\\Controllers\\HomeController.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "hamburger\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAABsAAAAAAAAAAAAYwEEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T05:45:25.333Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "Category.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Category.cs",
-              "RelativeDocumentMoniker": "hamburger\\Models\\Category.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Category.cs",
-              "RelativeToolTip": "hamburger\\Models\\Category.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-26T07:38:43.003Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 12,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "hamburger\\Views\\Home\\Index.cshtml",
               "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\Index.cshtml",
               "RelativeToolTip": "hamburger\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAJgAAAAAAAAAAAAiwK4AAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-26T05:47:13.678Z"
+              "WhenOpened": "2026-03-26T05:47:13.678Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
-              "Title": "20260330142910_AddOrdersTable.cs",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260330142910_AddOrdersTable.cs",
-              "RelativeDocumentMoniker": "hamburger\\Migrations\\20260330142910_AddOrdersTable.cs",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260330142910_AddOrdersTable.cs",
-              "RelativeToolTip": "hamburger\\Migrations\\20260330142910_AddOrdersTable.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 17,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "hamburger\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "hamburger\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAGcAAAAAAAAAAAAuwIIAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T14:29:10.808Z"
+              "WhenOpened": "2026-03-26T05:45:25.333Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 14,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Cart\\Index.cshtml",
               "RelativeDocumentMoniker": "hamburger\\Views\\Cart\\Index.cshtml",
               "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Cart\\Index.cshtml",
               "RelativeToolTip": "hamburger\\Views\\Cart\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAiAAAAAAAAAA==",
+              "ViewState": "AgIAABMBAAAAAAAAAAAwwCkBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-26T15:16:38.117Z"
+              "WhenOpened": "2026-06-02T03:53:21.068Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 18,
+              "Title": "PaymentInstruction.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Cart\\PaymentInstruction.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Cart\\PaymentInstruction.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Cart\\PaymentInstruction.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Cart\\PaymentInstruction.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAACNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-31T19:29:01.156Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Menu.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\Menu.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Home\\Menu.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\Menu.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Home\\Menu.cshtml",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAcwFoAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-26T14:27:09.465Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "OrderDetail.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\OrderDetail.cs",
+              "RelativeDocumentMoniker": "hamburger\\Models\\OrderDetail.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\OrderDetail.cs",
+              "RelativeToolTip": "hamburger\\Models\\OrderDetail.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAQwBkAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T15:53:27.593Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
               "Title": "Privacy.cshtml",
               "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\Privacy.cshtml",
               "RelativeDocumentMoniker": "hamburger\\Views\\Home\\Privacy.cshtml",
@@ -605,43 +495,31 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "Menu.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\Menu.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Home\\Menu.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\Menu.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Home\\Menu.cshtml",
-              "ViewState": "AgIAAEkAAAAAAAAAAAAcwF8AAAABAAAAAAAAAA==",
+              "DocumentIndex": 21,
+              "Title": "PrivacyPolicy.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\PrivacyPolicy.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Home\\PrivacyPolicy.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\PrivacyPolicy.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Home\\PrivacyPolicy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-26T14:27:09.465Z"
+              "WhenOpened": "2026-03-29T08:29:42.956Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "Offers.cshtml",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\Offers.cshtml",
-              "RelativeDocumentMoniker": "hamburger\\Views\\Home\\Offers.cshtml",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\Offers.cshtml",
-              "RelativeToolTip": "hamburger\\Views\\Home\\Offers.cshtml",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAAC8AAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-29T07:51:32.219Z"
+              "DocumentIndex": 20,
+              "Title": "CartItem.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\CartItem.cs",
+              "RelativeDocumentMoniker": "hamburger\\Models\\CartItem.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\CartItem.cs",
+              "RelativeToolTip": "hamburger\\Models\\CartItem.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwAIAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-26T15:14:42.946Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "site.css",
-              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\wwwroot\\css\\site.css",
-              "RelativeDocumentMoniker": "hamburger\\wwwroot\\css\\site.css",
-              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\wwwroot\\css\\site.css",
-              "RelativeToolTip": "hamburger\\wwwroot\\css\\site.css",
-              "ViewState": "AgIAABwAAAAAAAAAAAAAwDMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-03-26T13:18:20.235Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 23,
               "Title": "Contact.cshtml",
               "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Home\\Contact.cshtml",
               "RelativeDocumentMoniker": "hamburger\\Views\\Home\\Contact.cshtml",
@@ -653,7 +531,271 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ChooseVerifyMethod.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\ChooseVerifyMethod.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Account\\ChooseVerifyMethod.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\ChooseVerifyMethod.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Account\\ChooseVerifyMethod.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFQAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-24T09:03:20.617Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "HomeViewModel.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\HomeViewModel.cs",
+              "RelativeDocumentMoniker": "hamburger\\Models\\HomeViewModel.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\HomeViewModel.cs",
+              "RelativeToolTip": "hamburger\\Models\\HomeViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-29T19:08:17.782Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAABcAAAAAAAAAAAAAABsAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-27T09:35:34.66Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "VerifyOTP.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\VerifyOTP.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Account\\VerifyOTP.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\VerifyOTP.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Account\\VerifyOTP.cshtml",
+              "ViewState": "AgIAABAAAAAAAAAAAAAqwC8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-24T13:54:13.749Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ResetPassword.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\ResetPassword.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Account\\ResetPassword.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\ResetPassword.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Account\\ResetPassword.cshtml",
+              "ViewState": "AgIAADUAAAAAAAAAAADwv0YAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-31T17:27:20.009Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ForgotPassword.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Account\\ForgotPassword.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Account\\ForgotPassword.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-24T08:18:19.136Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Burger.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Burger.cs",
+              "RelativeDocumentMoniker": "hamburger\\Models\\Burger.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Burger.cs",
+              "RelativeToolTip": "hamburger\\Models\\Burger.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAAwCIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-26T05:36:25.361Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Order.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Order.cs",
+              "RelativeDocumentMoniker": "hamburger\\Models\\Order.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Order.cs",
+              "RelativeToolTip": "hamburger\\Models\\Order.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAzwBsAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T13:28:19.804Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "ConfirmAccount.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\ConfirmAccount.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Account\\ConfirmAccount.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\ConfirmAccount.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Account\\ConfirmAccount.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-24T09:03:44.323Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAmwHoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-27T09:36:05.989Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Admin\\Dashboard.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Admin\\Dashboard.cshtml",
+              "ViewState": "AgIAADgAAAAAAAAAAAAswEwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-12T16:31:42.477Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\User.cs",
+              "RelativeDocumentMoniker": "hamburger\\Models\\User.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\User.cs",
+              "RelativeToolTip": "hamburger\\Models\\User.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAswB0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-27T09:29:49.733Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Profile.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Account\\Profile.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Account\\Profile.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Account\\Profile.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEAAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-27T09:46:17.298Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "hamburger\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "hamburger\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-26T05:39:23.93Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 37,
+              "Title": "ManageBurgers.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\ManageBurgers.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Admin\\ManageBurgers.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\ManageBurgers.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Admin\\ManageBurgers.cshtml",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAcwFMAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-13T06:54:52.262Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Revenue.cshtml",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Revenue.cshtml",
+              "RelativeDocumentMoniker": "hamburger\\Views\\Admin\\Revenue.cshtml",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Views\\Admin\\Revenue.cshtml",
+              "RelativeToolTip": "hamburger\\Views\\Admin\\Revenue.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAIBJwDAAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-13T06:39:13.873Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "20260412161135_AddOrderAndOrderDetailV2.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260412161135_AddOrderAndOrderDetailV2.cs",
+              "RelativeDocumentMoniker": "hamburger\\Migrations\\20260412161135_AddOrderAndOrderDetailV2.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260412161135_AddOrderAndOrderDetailV2.cs",
+              "RelativeToolTip": "hamburger\\Migrations\\20260412161135_AddOrderAndOrderDetailV2.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T16:11:35.79Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "20260412160604_AddOrderFields.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260412160604_AddOrderFields.cs",
+              "RelativeDocumentMoniker": "hamburger\\Migrations\\20260412160604_AddOrderFields.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260412160604_AddOrderFields.cs",
+              "RelativeToolTip": "hamburger\\Migrations\\20260412160604_AddOrderFields.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwBsAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T16:06:04.462Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "MenuViewModel.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\MenuViewModel.cs",
+              "RelativeDocumentMoniker": "hamburger\\Models\\MenuViewModel.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\MenuViewModel.cs",
+              "RelativeToolTip": "hamburger\\Models\\MenuViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-26T14:23:04.862Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "hamburger\\Models\\ErrorViewModel.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "hamburger\\Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-31T08:34:28.375Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Category.cs",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Category.cs",
+              "RelativeDocumentMoniker": "hamburger\\Models\\Category.cs",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Models\\Category.cs",
+              "RelativeToolTip": "hamburger\\Models\\Category.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-26T07:38:43.003Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "hamburger\\wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "hamburger\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAABwAAAAAAAAAAAAAwDMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-03-26T13:18:20.235Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
               "Title": "20260326080443_CreateCategoryTableFinal.cs",
               "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260326080443_CreateCategoryTableFinal.cs",
               "RelativeDocumentMoniker": "hamburger\\Migrations\\20260326080443_CreateCategoryTableFinal.cs",
@@ -665,7 +807,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 48,
               "Title": "20260326075313_FinalDatabaseUpdate.cs",
               "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260326075313_FinalDatabaseUpdate.cs",
               "RelativeDocumentMoniker": "hamburger\\Migrations\\20260326075313_FinalDatabaseUpdate.cs",
@@ -677,7 +819,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 44,
               "Title": "20260326070427_AddNewAndComboColumns.cs",
               "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260326070427_AddNewAndComboColumns.cs",
               "RelativeDocumentMoniker": "hamburger\\Migrations\\20260326070427_AddNewAndComboColumns.cs",
@@ -689,7 +831,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 45,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\appsettings.json",
               "RelativeDocumentMoniker": "hamburger\\appsettings.json",
@@ -701,7 +843,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 46,
               "Title": "20260326055816_InitialCreate.cs",
               "DocumentMoniker": "C:\\Anhtuan\\New folder\\hamburger\\hamburger\\Migrations\\20260326055816_InitialCreate.cs",
               "RelativeDocumentMoniker": "hamburger\\Migrations\\20260326055816_InitialCreate.cs",

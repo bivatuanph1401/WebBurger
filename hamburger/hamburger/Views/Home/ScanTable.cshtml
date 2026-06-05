@@ -1,0 +1,119 @@
+﻿@{
+    Layout = null;
+    int tableNumber = ViewBag.TableNumber ?? 0;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHOMPY - Đặt Món Tại Bàn</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+            body {
+                background: linear-gradient(135deg, #ffc107 0%, #f76c6c 100%);
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                margin: 0;
+                padding: 15px;
+            }
+
+            .welcome-card {
+                background: #ffffff;
+                border-radius: 24px;
+                box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+                padding: 35px 24px;
+                max-width: 400px;
+                width: 100%;
+            }
+
+            .logo-circle {
+                width: 85px;
+                height: 85px;
+                background: #fff3cd;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 20px;
+                box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            }
+
+            .table-badge {
+                background: #2ecc71;
+                color: white;
+                font-size: 1.6rem;
+                font-weight: 800;
+                padding: 12px 28px;
+                border-radius: 16px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                margin: 15px 0 25px 0;
+                box-shadow: 0 6px 15px rgba(46, 204, 113, 0.3);
+                width: 100%;
+            }
+
+            .btn-start {
+                background: #ffc107;
+                color: #1a202c !important;
+                font-weight: 700;
+                font-size: 1.1rem;
+                padding: 14px 20px;
+                border-radius: 12px;
+                border: none;
+                width: 100%;
+                box-shadow: 0 6px 20px rgba(255, 193, 7, 0.3);
+                transition: all 0.2s ease-in-out;
+                display: block;
+            }
+
+                .btn-start:hover {
+                    transform: translateY(-2px);
+                    background: #ffb300;
+                    box-shadow: 0 8px 25px rgba(255, 193, 7, 0.4);
+                }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-card text-center animate__animated animate__fadeInUp">
+        <div class="logo-circle animate__animated animate__bounceIn animate__delay-1s">
+            <i class="fa-solid fa-hamburger text-warning fs-1"></i>
+        </div>
+        
+        <h3 class="fw-bold text-dark mb-1" style="letter-spacing: -0.5px;">CHOMPY</h3>
+        <p class="text-muted small text-uppercase mb-3" style="letter-spacing: 1px; font-size: 0.75rem;">Xin chào quý khách!</p>
+        
+        <div class="p-3 bg-light rounded-4 mb-4">
+            <span class="text-secondary small d-block fw-medium">Hệ thống ghi nhận bạn đang ngồi tại:</span>
+            <div class="table-badge m-0 mt-2">
+                <i class="fa-solid fa-chair fs-3"></i> BÀN SỐ @tableNumber
+            </div>
+        </div>
+
+        <p class="text-muted small px-1 mb-4" style="line-height: 1.5;">
+            Vui lòng bấm nút bên dưới để truy cập trực tiếp vào danh mục <strong>Thực đơn tại bàn</strong> của nhà hàng.
+        </p>
+        
+        <!-- 🔴 ĐÃ SỬA: Dẫn link trực tiếp tới trang Thực đơn thay vì trang chủ -->
+        <!-- Nhìn trên thanh menu thanh điều hướng của fen, nếu trang Thực đơn có link khác (ví dụ /ThucDon hoặc /Burger) thì đổi chữ /Home/Menu dưới đây lại cho đúng nha -->
+        <a href="/Home/Menu" class="btn btn-start text-uppercase shadow-sm">
+            <i class="fa-solid fa-utensils me-2"></i> Bắt đầu đặt món
+        </a>
+        
+        <div class="mt-4 pt-2 border-top border-light">
+            <p class="text-muted mb-0" style="font-size: 0.7rem;">© 2026 Chompy Fastfood System</p>
+        </div>
+    </div>
+
+</body>
+</html>

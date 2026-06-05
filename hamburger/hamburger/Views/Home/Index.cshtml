@@ -1,151 +1,280 @@
 ﻿@model hamburger.Models.HomeViewModel
+@using Microsoft.AspNetCore.Http
 
 @{
-    ViewData["Title"] = "Trang Chủ - Burger Kingdom";
+    ViewData["Title"] = "Trang Chủ - CHOMPY";
+    
+    // === 🔴 BƯỚC THÊM MỚI: Lấy số bàn đang lưu trong Session ra (nếu có) ===
+    int? currentTable = Context.Session.GetInt32("TableNumber");
 }
-
 <style>
     /* 1. Khóa chiều cao card gọn gàng hơn */
     .burger-card {
         transition: all 0.3s ease-in-out;
-        border-radius: 12px;
+        border-radius: 16px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        border: 1px solid #e0e0e0 !important;
+        border: 1px solid #e2e8f0 !important;
         background-color: #ffffff !important;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.04);
     }
 
-    /* 2. Thu nhỏ khung ảnh xuống 150px */
+    /* 2. Nâng chiều cao khung chứa ảnh */
     .img-container {
-        height: 150px;
+        height: 190px;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 10px;
+        padding: 18px;
         background-color: #fff;
     }
 
-    /* 3. Căn chỉnh chữ nhỏ lại */
+    /* 3. Căn chỉnh chữ Tên món ăn */
     .card-title-fixed {
-        height: 40px;
+        height: 72px;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
-        font-size: 0.9rem;
-        font-weight: bold;
-        margin-bottom: 4px;
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #1a202c;
+        margin-bottom: 6px;
     }
 
+    /* 4. Căn chỉnh phần mô tả thành phần */
     .card-text-fixed {
-        height: 35px;
+        height: 50px;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
-        font-size: 0.75rem;
-        line-height: 1.2;
-        color: #6c757d;
+        font-size: 1.1rem;
+        line-height: 1.4;
+        font-weight: 500;
+        color: #4a5568;
     }
 
     .hover-shadow:hover {
-        transform: translateY(-3px) !important;
-        box-shadow: 0 8px 15px rgba(0,0,0,0.1) !important;
+        transform: translateY(-5px) !important;
+        box-shadow: 0 12px 20px rgba(0,0,0,0.08) !important;
     }
 </style>
 
-@* --- PHẦN SLIDE ĐÃ ĐƯỢC LÀM SẠCH --- *@
+@* --- PHẦN SLIDE BANNER --- *@
 <div id="burgerCarousel" class="carousel slide shadow-sm mb-4" data-bs-ride="carousel">
     <div class="carousel-inner" style="border-radius: 12px; overflow: hidden;">
         @for (int i = 1; i <= 6; i++)
         {
             <div class="carousel-item @(i == 1 ? "active" : "")" data-bs-interval="3000">
-                <img src="~/images/banner@(i).jpg" class="d-block w-100" style="height: 550px; object-fit: cover;" onerror="this.src='/images/banner-default.jpg'">
+                <img src="~/images/banner@(i).jpg" class="d-block w-100 banner-responsive" onerror="this.src='/images/banner-default.jpg'">
+            </div>
+        }
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#burgerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#burgerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<style>
+    /* 1. Cấu hình mặc định cho Máy tính (Màn hình lớn PC / Laptop) */
+    .banner-responsive {
+        height: 550px;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    /* 2. Cấu hình dành riêng cho Máy tính bảng (Tablet - Dưới 992px) */
+    @@media (max-width: 991.98px) {
+        .banner-responsive {
+            height: 380px !important;
+        }
+    }
+
+    /* 3. === 🔴 ĐỒNG BỘ HOÀN HẢO CHO ĐIỆN THOẠI (Mobile - Dưới 768px) === */
+    @@media (max-width: 767.98px) {
+        .banner-responsive {
+            height: 230px !important;
+            object-fit: cover !important;
+            object-position: center !important;
+        }
+
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+    }
+</style>
+
+@* === 🔴 GIAO DIỆN HIỂN THỊ SỐ BÀN ĐÃ QUÉT QR CHO KHÁCH BIẾT === *@
+@if (currentTable != null && currentTable > 0)
+{
+    <div class="container my-3 px-0 px-md-2">
+        <div class="alert alert-success d-flex align-items-center justify-content-between border-0 shadow-sm m-0 py-3"
+             style="border-radius: 15px; background-color: #e8f5e9; border-left: 5px solid #2ecc71 !important;">
+            <div class="d-flex align-items-center">
+                <i class="fa-solid fa-chair text-success fs-3 me-3 ms-2 animate__animated animate__pulse animate__infinite"></i>
+                <div>
+                    <span class="fw-bold text-success d-block" style="font-size: 1rem; letter-spacing: -0.3px;">CHOMPY ĐANG PHỤC VỤ</span>
+                    <span class="text-muted small">Bạn đang chọn món trực tuyến tại <strong class="text-dark">BÀN SỐ @currentTable</strong></span>
                 </div>
+            </div>
+            <a href="/Home/CancelTableMode" class="btn btn-sm btn-outline-danger border-0 fw-bold rounded-pill px-3 me-2" style="font-size: 0.85rem;">Hủy</a>
+        </div>
+    </div>
+}
+
+<div class="container px-0 px-md-2">
+    <section class="mb-5">
+        <h5 class="fw-bold border-start border-4 border-success ps-3 mb-4 text-uppercase">✨ Món mới ra lò</h5>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 product-grid-custom">
+            @if (Model.NewArrivals != null)
+            {
+                @foreach (var item in Model.NewArrivals)
+                {
+                    @Html.Raw(RenderCard(item, "bg-success", "NEW"))
+                }
             }
         </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#burgerCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon"></span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#burgerCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon"></span>
-        </button>
+    </section>
+
+    <section class="mb-5">
+        <h5 class="fw-bold border-start border-4 border-danger ps-3 mb-4 text-uppercase">🔥 Bán chạy nhất</h5>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 product-grid-custom">
+            @if (Model.BestSellers != null)
+            {
+                @foreach (var item in Model.BestSellers)
+                {
+                    @Html.Raw(RenderCard(item, "bg-danger", "BEST"))
+                }
+            }
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <h5 class="fw-bold border-start border-4 border-primary ps-3 mb-4 text-uppercase">🍱 Combo tiết kiệm</h5>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 product-grid-custom">
+            @if (Model.Combos != null)
+            {
+                @foreach (var item in Model.Combos)
+                {
+                    @Html.Raw(RenderCard(item, "bg-primary", "COMBO"))
+                }
+            }
+        </div>
+    </section>
+</div>
+
+@* === MODAL TRẮNG KHÔNG NÚT BẤM HIỂN THỊ CHÍNH GIỮA MÀN HÌNH === *@
+<div class="modal fade" id="successCartModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 380px;">
+        <div class="modal-content border-0 p-4 text-center" style="border-radius: 20px; box-shadow: 0 10px 35px rgba(0,0,0,0.18);">
+            <div class="modal-body p-2">
+                <div class="mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="65" height="65" fill="#2ecc71" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                    </svg>
+                </div>
+                <h4 class="fw-bold text-dark mb-2" style="letter-spacing: -0.5px;">Thành công!</h4>
+                <p class="text-muted mb-0 fw-normal" style="font-size: 1.05rem;">Thêm vào giỏ hàng thành công</p>
+            </div>
+        </div>
     </div>
+</div>
 
-    <div class="container">
-        <section class="mb-5">
-            <h5 class="fw-bold border-start border-4 border-success ps-3 mb-4 text-uppercase">✨ Món mới ra lò</h5>
-            <div class="row row-cols-2 row-cols-md-4 g-3">
-                @if (Model.NewArrivals != null)
-                {
-                    @foreach (var item in Model.NewArrivals)
-                    {
-                        @Html.Raw(RenderCard(item, "bg-success", "NEW"))
-                    }
-                }
-            </div>
-        </section>
+<style>
+    /* === 🔴 CHỈ KÍCH HOẠT KHI XEM TRÊN ĐIỆN THOẠI (Dưới 768px) === */
+    @@media (max-width: 767.98px) {
+        .product-grid-custom .card {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            padding: 10px !important;
+            gap: 15px !important;
+            text-align: left !important;
+        }
 
-        <section class="mb-5">
-            <h5 class="fw-bold border-start border-4 border-danger ps-3 mb-4 text-uppercase">🔥 Bán chạy nhất</h5>
-            <div class="row row-cols-2 row-cols-md-4 g-3">
-                @if (Model.BestSellers != null)
-                {
-                    @foreach (var item in Model.BestSellers)
-                    {
-                        @Html.Raw(RenderCard(item, "bg-danger", "BEST"))
-                    }
-                }
-            </div>
-        </section>
+            .product-grid-custom .card .position-relative,
+            .product-grid-custom .card [class*="-img-container"],
+            .product-grid-custom .card .img-container {
+                width: 100px !important;
+                min-width: 100px !important;
+                height: 100px !important;
+                padding: 5px !important;
+                margin: 0 !important;
+            }
 
-        <section class="mb-5">
-            <h5 class="fw-bold border-start border-4 border-primary ps-3 mb-4 text-uppercase">🍱 Combo tiết kiệm</h5>
-            <div class="row row-cols-2 row-cols-md-4 g-3">
-                @if (Model.Combos != null)
-                {
-                    @foreach (var item in Model.Combos)
-                    {
-                        @Html.Raw(RenderCard(item, "bg-primary", "COMBO"))
-                    }
-                }
-            </div>
-        </section>
-    </div>
+            .product-grid-custom .card img {
+                width: 100px !important;
+                height: 100px !important;
+                object-fit: cover !important;
+                border-radius: 12px !important;
+            }
+
+            .product-grid-custom .card .card-body,
+            .product-grid-custom .card div:has(> h5) {
+                padding: 0 !important;
+                text-align: left !important;
+                width: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+            }
+
+            .product-grid-custom .card h6,
+            .product-grid-custom .card .card-title-fixed {
+                font-size: 1.05rem !important;
+                height: auto !important;
+                margin-bottom: 4px !important;
+                text-align: left !important;
+                display: block !important;
+            }
+
+            .product-grid-custom .card p,
+            .product-grid-custom .card .card-text-fixed {
+                display: none !important;
+            }
+
+            .product-grid-custom .card .card-footer,
+            .product-grid-custom .card div:has(> .text-danger) {
+                padding: 0 !important;
+                margin: 0 !important;
+                background: transparent !important;
+                width: 100% !important;
+            }
+
+            .product-grid-custom .card .card-body {
+                display: flex !important;
+                flex-direction: row !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+            }
+
+            .product-grid-custom .card button,
+            .product-grid-custom .card .btn {
+                padding: 5px 12px !important;
+                font-size: 0.8rem !important;
+                margin: 0 !important;
+                width: auto !important;
+            }
+    }
+</style>
 
 @functions {
     public string RenderCard(hamburger.Models.Burger item, string colorClass, string badgeText)
     {
-        return $@"
-        <div class='col'>
-            <div class='card h-100 border-0 shadow-sm hover-shadow burger-card'>
-                <div class='position-relative img-container'>
-                    <img src='{item.ImageUrl}' class='card-img-top' style='max-height: 100%; object-fit: contain;' onerror=""this.src='/images/no-image.png'"" loading='lazy'>
-                    <span class='position-absolute top-0 start-0 m-2 badge {colorClass}' style='font-size: 0.65rem;'>{badgeText}</span>
-                </div>
-                <div class='card-body text-center p-2'>
-                    <h6 class='card-title-fixed'>{item.Name}</h6>
-                    <p class='card-text-fixed'>{item.Description}</p>
-                    <h6 class='text-danger fw-bold mb-0'>{item.Price.ToString("N0")} đ</h6>
-                </div>
-                <div class='card-footer bg-transparent border-0 pb-3 px-2'>
-                    <button class='btn btn-warning w-100 btn-sm fw-bold shadow-sm' 
-                            style='border-radius: 8px;' 
-                            onclick=""addToCart({item.Id}, '{item.Name.Replace("'", "\\'")}', {item.Price}, '{item.ImageUrl}')"">
-                        🛒 Mua ngay
-                    </button>
-                </div>
-            </div>
-        </div>";
+        return $@"        <div class='col'>            <div class='card h-100 border-0 shadow-sm hover-shadow burger-card'>                <div class='position-relative img-container'>                    <img src='{item.ImageUrl}' class='card-img-top' style='max-height: 100%; object-fit: contain;' onerror=""this.src='/images/no-image.png'"" loading='lazy'>                    <span class='position-absolute top-0 start-0 m-2 badge {colorClass}' style='font-size: 0.7rem; padding: 5px 8px;'>{badgeText}</span>                </div>                <div class='card-body text-center p-3'>                    <h6 class='card-title-fixed'>{item.Name}</h6>                    <p class='card-text-fixed'>{item.Description}</p>                    <h5 class='text-danger fw-bold mb-0 mt-2'>{item.Price.ToString("N0")} đ</h5>                </div>                <div class='card-footer bg-transparent border-0 pb-3 px-3'>                    <button class='btn btn-warning w-100 py-2 fw-bold shadow-sm'                             style='border-radius: 10px;'                             onclick=""addToCartTastyDash({item.Id}, '{item.Name.Replace("'", "\\'")}', {item.Price}, '{item.ImageUrl}')"">                        🛒 Mua ngay                    </button>                </div>            </div>        </div>";
     }
 }
+
 @section Scripts {
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
-        function addToCart(id, name, price, image) {
-        // Gửi yêu cầu thêm vào giỏ hàng đến CartController
+        function addToCartTastyDash(id, name, price, image) {
         $.ajax({
         url: '/Cart/AddToCart',
         type: 'POST',
@@ -157,13 +286,28 @@
         },
         success: function (res) {
         if (res.success) {
-        // Hiển thị thông báo nhỏ hoặc cập nhật số lượng trên icon giỏ hàng (nếu có)
-        alert("Đã thêm " + name + " vào giỏ hàng thành công!");
-                        
-        // Nếu fen có cái icon giỏ hàng ở Header, hãy cập nhật số lượng ở đây
+        // 1. Đồng bộ số lượng lên menu 3 gạch gốc
         if ($('#cart-count').length > 0) {
         $('#cart-count').text(res.totalItems);
         }
+
+        // === 🔴 ĐOẠN ÉP ĐỒNG BỘ: Đập thẳng dữ liệu số lượng vào Nút nổi di động ngoài layout ===
+        // Dùng cả JQuery lẫn Javascript thuần để trình duyệt bắt buộc phải render số mới
+        if ($('#cart-count-badge').length > 0) {
+        $('#cart-count-badge').text(res.totalItems);
+        document.getElementById('cart-count-badge').innerHTML = res.totalItems;
+        }
+
+        // 2. Kích hoạt bật modal thông báo bo góc hệ thống
+        var modalElement = document.getElementById('successCartModal');
+        var myModal = new bootstrap.Modal(modalElement);
+        myModal.show();
+
+        // 3. Tự động tắt modal sau 0.6 giây (600ms)
+        setTimeout(function () {
+        myModal.hide();
+        }, 600);
+
         } else {
         alert("Có lỗi xảy ra khi thêm vào giỏ hàng.");
         }
@@ -173,5 +317,15 @@
         }
         });
         }
+
+        // Tự động bốc số lượng món ăn cũ đắp vào nút nổi ngay khi vừa load lại trang
+        $(document).ready(function() {
+        setTimeout(function() {
+        let currentCount = $('#cart-count').text().trim();
+        if (currentCount && $('#cart-count-badge').length > 0) {
+        $('#cart-count-badge').text(currentCount);
+        }
+        }, 300);
+        });
     </script>
 }

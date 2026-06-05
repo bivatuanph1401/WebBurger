@@ -25,7 +25,7 @@ public class Order
     public int TableNumber { get; set; } = 0; // Để mặc định là 0 thay vì null
 
     // Gắn chặt với UserId để quản lý lịch sử đơn hàng
-    public int UserId { get; set; }
+    public int? UserId { get; set; }
 
     [ForeignKey("UserId")]
     public virtual User User { get; set; }

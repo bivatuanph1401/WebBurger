@@ -1,0 +1,83 @@
+﻿@model hamburger.Models.Order
+@{
+    ViewData["Title"] = "Thanh toán đơn hàng - CHOMPY";
+}
+
+<div class="container py-5 mt-5 text-center" style="max-width: 620px;">
+    
+    @* --- MÀN HÌNH 1: HIỆU ỨNG XOAY XOAY ĐANG KHỞI TẠO ĐƠN HÀNG TRONG 2.5 GIÂY --- *@
+    <div id="loading-screen" class="py-5 bg-white shadow-sm rounded-4 mb-4" style="border-radius: 24px;">
+        <div class="spinner-border text-warning mb-3" style="width: 3.5rem; height: 3.5rem; border-width: 5px;" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <h4 class="fw-bold text-dark mb-1">Đang khởi tạo đơn hàng...</h4>
+        <p class="text-muted small">Vui lòng giữ nguyên màn hình, không tải lại trang web.</p>
+    </div>
+
+    @* --- MÀN HÌNH 2: BẢNG QR BANKING TỰ ĐỘNG HIỆN RA SAU ĐÓ --- *@
+    <div id="qr-screen" style="display: none;">
+        <div class="card border-0 shadow-lg p-4" style="border-radius: 24px;">
+            
+            <span class="badge bg-danger align-self-center mb-3 px-3 py-2 text-uppercase" style="border-radius: 20px; font-size: 0.75rem; letter-spacing: 0.5px;">
+                🚨 VUI LÒNG KHÔNG TẮT TRANG KHI CHƯA CHUYỂN KHOẢN
+            </span>
+            
+            <h3 class="fw-bold text-dark mb-1">QUÉT MÃ QR THANH TOÁN</h3>
+            <p class="text-muted small mb-4">Mở App ngân hàng bất kỳ hoặc MoMo quét mã dưới đây để chuyển khoản tự động</p>
+
+            <div class="row align-items-center bg-light p-3 mx-1 rounded-4">
+                <div class="col-md-6 mb-3 mb-md-0 text-center">
+                    <div class="p-3 bg-white border rounded-3 shadow-sm d-inline-block">
+                        @* === 🔴 FEN SỬA THÔNG TIN NGÂN HÀNG VÀ STK CỦA FEN Ở ĐÂY === *@
+                        @* Thay 'MB' bằng mã ngân hàng của fen (ví dụ: VCB, TCB, ACB) và '123456789' bằng STK thật *@
+                        <img src="https://img.vietqr.io/image/STB-060266925274-qr_only.jpg?amount=@Model.TotalAmount&addInfo=ThanhToanDonHang"
+                             class="img-fluid"
+                             style="max-height: 220px; object-fit: contain;"
+                             alt="QR Code Pay">
+                    </div>
+                </div>
+
+                <div class="col-md-6 text-start ps-md-3" style="font-size: 0.95rem;">
+                    <div class="mb-2">
+                        <span class="text-muted small d-block">Ngân hàng thụ hưởng:</span>
+                        <strong class="text-dark">SCB (Sacombank) </strong> @* <-- Sửa lại tên ngân hàng của fen *@
+                    </div>
+                    <div class="mb-2">
+                        <span class="text-muted small d-block">Số tài khoản nhận:</span>
+                        <strong class="text-dark">060266925274</strong> @* <-- Sửa lại STK của fen *@
+                    </div>
+                    <div class="mb-2">
+                        <span class="text-muted small d-block">Số tiền đơn hàng:</span>
+                        <strong class="text-danger fs-5 fw-bold">@Model.TotalAmount.ToString("N0") đ</strong>
+                    </div>
+                    <div class="mb-2">
+                        <span class="text-muted small d-block">Nội dung chuyển khoản chuẩn:</span>
+                        <strong class="text-primary fw-bold">Thanh Toan Don Hang @Model.Id</strong>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="opacity-25 my-4">
+            
+            <div class="d-grid">
+                <a href="/Cart/OrderSuccess" class="btn btn-warning py-3 fw-bold text-white rounded-pill shadow-sm text-uppercase" style="font-size: 0.95rem; letter-spacing: 0.5px; background-color: #ffc107; border: 0;">
+                    Tôi đã chuyển khoản thành công <i class="fa-solid fa-circle-check ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+        // Giữ hiệu ứng xoay xoay tải đơn trong 2.5 giây cho chuyên nghiệp giống thực tế
+        setTimeout(function () {
+        $('#loading-screen').fadeOut(300, function () {
+        $('#qr-screen').fadeIn(300);
+        });
+        }, 2500);
+        });
+    </script>
+}
